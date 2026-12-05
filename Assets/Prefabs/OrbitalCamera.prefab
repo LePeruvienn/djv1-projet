@@ -46,8 +46,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   orbital: {fileID: 7472157871455789287}
-  zoomSpeed: 1
-  rotateSpeed: 1
+  zoomSpeed: 4
+  maxZoom: 1
+  minZoom: 20
+  rotateSpeed: 2
+  maxVerticalRotation: 80
+  minVerticalRotation: -80
 --- !u!1 &1520568279377929562
 GameObject:
   m_ObjectHideFlags: 0
