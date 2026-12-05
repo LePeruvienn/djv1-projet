@@ -34,6 +34,11 @@ public class OrbitalCamera : MonoBehaviour
 		get { return -orbital.transform.localPosition.z; }
 	}
 
+	public Vector2 Forward2
+	{
+		get { return new Vector2(transform.forward.x, transform.forward.z).normalized; }
+	}
+
 	public void Zoom(float step)
 	{
 		Vector3 position = orbital.transform.localPosition;

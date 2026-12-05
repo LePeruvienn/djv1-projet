@@ -13,16 +13,21 @@ public class PlayerController : MonoBehaviour
 	private InputAction _moveAction = null;
 	private InputAction _zoomAction = null;
 
+	// components
+	private PlayerMovement _playerMovement;
+
 
 	protected void Awake()
 	{
 		_inputs = new PlayerInputs();
 
 		if (_inputs == null)
-		{
 			Debug.LogError("Failed to construct PlayerInputs instance.");
-			return;
-		}
+
+		_playerMovement = GetComponent<PlayerMovement>();
+
+		if (orbitalCamera == null)
+			Debug.LogError("Orbital Camera is null");
 	}
 
 	protected void Start()
@@ -48,6 +53,14 @@ public class PlayerController : MonoBehaviour
 	protected void Update()
 	{
 		HandleOrbitalCamera();
+		HandleMovement();
+	}
+
+	private void HandleMovement()
+	{
+		Vector2 input = _moveAction.ReadValue<Vector2>();
+
+		_playerMovement.MoveFromOrbital(input, orbitalCamera);
 	}
 
 	private void HandleOrbitalCamera()
