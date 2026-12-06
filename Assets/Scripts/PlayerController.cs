@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
 	private InputAction _jumpAction = null;
 	private InputAction _lookAction = null;
 	private InputAction _moveAction = null;
+	private InputAction _sprintAction = null;
 	private InputAction _zoomAction = null;
 
 	// components
@@ -34,6 +35,7 @@ public class PlayerController : MonoBehaviour
 		_jumpAction = _inputs.Player.Jump;
 		_lookAction = _inputs.Player.Look;
 		_moveAction = _inputs.Player.Move;
+		_sprintAction = _inputs.Player.Sprint;
 		_zoomAction = _inputs.Player.Zoom;
 
 		Cursor.lockState =  CursorLockMode.Locked;
@@ -60,7 +62,9 @@ public class PlayerController : MonoBehaviour
 	private void HandleMovement()
 	{
 		Vector2 input = _moveAction.ReadValue<Vector2>();
-		_playerMovement.MoveFromOrbital(input, orbitalCamera);
+		bool isSprinting = _sprintAction.IsPressed();
+
+		_playerMovement.MoveFromOrbital(input, orbitalCamera, isSprinting);
 	}
 
 	private void HandleOrbitalCamera()

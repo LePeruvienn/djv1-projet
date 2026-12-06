@@ -10,8 +10,13 @@ public class PlayerMovement : MonoBehaviour
 	};
 
 	[Header("Speed")]
-	[SerializeField, Min(0f)] private float moveSpeed = 1f;
+	[SerializeField, Min(0f)] private float walkSpeed = 2f;
+	[SerializeField, Min(0f)] private float runSpeed = 3;
 	[SerializeField, Min(0f)] private float rotateSpeed = 1f;
+
+	[Header("Acceleration / Deceleration")]
+	[SerializeField, Min(0f)] private float acceleration = 2f;
+	[SerializeField, Min(0f)] private float deceleration = 3f;
 
 	[Header("Rotation")]
 	[SerializeField] private RotationMode rotationMode = RotationMode.FromInput;
@@ -20,10 +25,14 @@ public class PlayerMovement : MonoBehaviour
 	private CharacterController _characterController = null;
 	private PlayerAnimator _playerAnimator = null;
 
-	public float Speed
-	{
-		get { return moveSpeed; }
-	}
+	// Internals
+	private Vector2 _currentVelocity = Vector2.zero;
+
+	// Getters
+	public float WalkSpeed => walkSpeed;
+	public float RunSpeed => runSpeed;
+	public float Acceleration => acceleration;
+	public float RotateSpeed => rotateSpeed;
 
 	private void Awake()
 	{
@@ -38,6 +47,13 @@ public class PlayerMovement : MonoBehaviour
 			Debug.LogError("Failed to get PlayerAnimator");
 	}
 
+	// Helper to control only X & Z
+	private void CharacterControllerMove(Vector2 motion)
+	{
+		Vector3 motion3 = new Vector3(motion.x, 0f, motion.y);
+		_characterController.Move(motion3);
+	}
+
 	private void RotateTowards(Vector2 dir)
 	{
 		float delta = rotateSpeed * Time.deltaTime;
@@ -48,20 +64,31 @@ public class PlayerMovement : MonoBehaviour
 		transform.rotation = Quaternion.LookRotation(newDirection);
 	}
 
-	private void MoveTowards(Vector2 dir)
+	private void MoveTowards(Vector2 dir, bool isSprinting)
 	{
-		Vector3 dir3 = new Vector3(dir.x, 0f, dir.y);
-		_characterController.Move(dir3 * moveSpeed * Time.deltaTime);
+		float targetSpeed = isSprinting ? runSpeed : walkSpeed;
+
+		Vector2 targetVelocity = dir * targetSpeed;
+
+		// handle acceleration & deceleration
+		float rate = dir.sqrMagnitude > 0f ? acceleration : deceleration;
+
+		_currentVelocity = Vector2.MoveTowards(_currentVelocity, targetVelocity, rate * Time.deltaTime);
+
+		// Updating animator speed
+		_playerAnimator.SetMoveSpeed(_currentVelocity.magnitude / runSpeed);
+
+		CharacterControllerMove(_currentVelocity * Time.deltaTime);
 	}
 
-	public void MoveFromOrbital(Vector2 input, OrbitalCamera camera)
+	public void MoveFromOrbital(Vector2 input, OrbitalCamera camera, bool isSprinting)
 	{
 		Vector3 desired = camera.GetMoveDirection(input);
 
 		Vector2 moveDir = new Vector2(desired.x, desired.z);
 
 		// Handle position
-		MoveTowards(moveDir);
+		MoveTowards(moveDir, isSprinting);
 
 		// Handle rotation
 		switch(rotationMode)
@@ -69,13 +96,17 @@ public class PlayerMovement : MonoBehaviour
 			case RotationMode.FromInput:
 				RotateTowards(moveDir);
 				float moveStep = Mathf.Clamp01(moveDir.magnitude); // expensive ???
-				_playerAnimator.SetMoveAxis(0f, moveStep);
+
+				// animator move axis
+				_playerAnimator.SetMoveAxis(0f, moveStep); // may be bad
 				break;
 
 			case RotationMode.FromCamera:
 				Vector3 cameraForward = camera.PlanarForward;
 				if (moveDir != Vector2.zero) // only rotate when input
 					RotateTowards(new Vector2(cameraForward.x, cameraForward.z));
+
+				// Animator move axis
 				_playerAnimator.SetMoveAxis(input.x, input.y);
 				break;
 		}

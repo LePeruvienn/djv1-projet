@@ -5,6 +5,8 @@ public class PlayerAnimator : MonoBehaviour
 	[SerializeField] private Animator animator = null;
 	[SerializeField] private float damping = 1f;
 
+	private static readonly int _moveSpeedHash = Animator.StringToHash("MoveSpeed");
+
 	private static readonly int _moveXAxisHash = Animator.StringToHash("MoveXAxis");
 	private static readonly int _moveYAxisHash = Animator.StringToHash("MoveYAxis");
 
@@ -18,6 +20,11 @@ public class PlayerAnimator : MonoBehaviour
 		{
 			Debug.LogError("PlayerAnimator have not Animator reference!!");
 		}
+	}
+
+	public void SetMoveSpeed(float speed)
+	{
+		animator.SetFloat(_moveSpeedHash, speed);
 	}
 
 	public void SetMoveAxis(float x, float y)
