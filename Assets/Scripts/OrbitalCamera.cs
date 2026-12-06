@@ -41,10 +41,8 @@ public class OrbitalCamera : MonoBehaviour
 		get { return -orbital.transform.localPosition.z; }
 	}
 
-	public Vector2 Forward2
-	{
-		get { return new Vector2(transform.forward.x, transform.forward.z).normalized; }
-	}
+	public Vector3 PlanarForward => Quaternion.Euler(0f, _yaw, 0f) * Vector3.forward;
+	public Vector3 PlanarRight => Quaternion.Euler(0f, _yaw, 0f) * Vector3.right;
 
 	private void Update()
 	{
@@ -96,5 +94,11 @@ public class OrbitalCamera : MonoBehaviour
 		_pitch = Mathf.Clamp(_pitch, minVerticalRotation, maxVerticalRotation);
 
 		transform.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
+	}
+
+	public Vector3 GetMoveDirection(Vector2 input)
+	{
+		Vector3 dir = PlanarForward * input.y + PlanarRight * input.x;
+		return Vector3.ClampMagnitude(dir, 1f);
 	}
 }

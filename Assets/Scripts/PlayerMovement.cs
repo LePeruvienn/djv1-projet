@@ -16,7 +16,9 @@ public class PlayerMovement : MonoBehaviour
 	[Header("Rotation")]
 	[SerializeField] private RotationMode rotationMode = RotationMode.FromInput;
 
+	// Components
 	private CharacterController _characterController = null;
+	private PlayerAnimator _playerAnimator = null;
 
 	public float Speed
 	{
@@ -29,6 +31,11 @@ public class PlayerMovement : MonoBehaviour
 
 		if (_characterController == null)
 			Debug.LogError("Failed to get CharacterController");
+
+		_playerAnimator = GetComponent<PlayerAnimator>();
+
+		if (_playerAnimator == null)
+			Debug.LogError("Failed to get PlayerAnimator");
 	}
 
 	private void RotateTowards(Vector2 dir)
@@ -49,8 +56,9 @@ public class PlayerMovement : MonoBehaviour
 
 	public void MoveFromOrbital(Vector2 input, OrbitalCamera camera)
 	{
-		Vector3 motion = camera.transform.TransformDirection(input.x, 0f, input.y);
-		Vector2 moveDir = new Vector2(motion.x, motion.z);
+		Vector3 desired = camera.GetMoveDirection(input);
+
+		Vector2 moveDir = new Vector2(desired.x, desired.z);
 
 		// Handle position
 		MoveTowards(moveDir);
@@ -60,11 +68,15 @@ public class PlayerMovement : MonoBehaviour
 		{
 			case RotationMode.FromInput:
 				RotateTowards(moveDir);
+				float moveStep = Mathf.Clamp01(moveDir.magnitude); // expensive ???
+				_playerAnimator.SetMoveAxis(0f, moveStep);
 				break;
 
 			case RotationMode.FromCamera:
-				if (moveDir != Vector2.zero)
-					RotateTowards(camera.Forward2);
+				Vector3 cameraForward = camera.PlanarForward;
+				if (moveDir != Vector2.zero) // only rotate when input
+					RotateTowards(new Vector2(cameraForward.x, cameraForward.z));
+				_playerAnimator.SetMoveAxis(input.x, input.y);
 				break;
 		}
 	}

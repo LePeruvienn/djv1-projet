@@ -16,7 +16,6 @@ public class PlayerController : MonoBehaviour
 	// components
 	private PlayerMovement _playerMovement;
 
-
 	protected void Awake()
 	{
 		_inputs = new PlayerInputs();
@@ -61,7 +60,6 @@ public class PlayerController : MonoBehaviour
 	private void HandleMovement()
 	{
 		Vector2 input = _moveAction.ReadValue<Vector2>();
-
 		_playerMovement.MoveFromOrbital(input, orbitalCamera);
 	}
 
