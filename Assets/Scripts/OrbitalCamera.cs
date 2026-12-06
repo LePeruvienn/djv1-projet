@@ -6,18 +6,24 @@ public class OrbitalCamera : MonoBehaviour
 	[SerializeField] private Camera orbital;
 
 	[Header("Zoom")]
-	[SerializeField] private float zoomSpeed = 1f;
+	[SerializeField, Min(0f)] private float zoomSpeed = 1f;
 	[SerializeField, Min(0f)] private float minCameraDistance = 1f;
 	[SerializeField, Min(0f)] private float maxCameraDistance = 20f;
 
 	[Header("Rotation")]
-	[SerializeField] private float rotateSpeed = 1f;
+	[SerializeField, Min(0f)] private float rotateSpeed = 1f;
 	[SerializeField] private float maxVerticalRotation = 80f;
 	[SerializeField] private float minVerticalRotation = -80f;
+
+	[Header("Follow Target")]
+	[SerializeField, Min(0f)] private float smoothTime = 0.05f;
 
 	// rotation
 	private float _yaw = 0f;
 	private float _pitch = 0f;
+
+	// target to follow
+	private Transform _target = null;
 
 	public float Yaw
 	{
@@ -37,6 +43,25 @@ public class OrbitalCamera : MonoBehaviour
 	public Vector2 Forward2
 	{
 		get { return new Vector2(transform.forward.x, transform.forward.z).normalized; }
+	}
+
+	private void Update()
+	{
+		MoveTowardsTarget();
+	}
+
+	private void MoveTowardsTarget()
+	{
+		if(_target == null)
+			return;
+	
+		Vector3 velocity = Vector3.zero;
+		transform.position = Vector3.SmoothDamp(transform.position, _target.transform.position, ref velocity, smoothTime);
+	}
+
+	public void SetTarget(Transform target)
+	{
+		_target = target;
 	}
 
 	public void Zoom(float step)
@@ -61,7 +86,7 @@ public class OrbitalCamera : MonoBehaviour
 	public void Rotate(Vector2 rotation)
 	{
 		_yaw += rotation.x * Time.deltaTime * rotateSpeed;
-		_pitch += rotation.y * Time.deltaTime * rotateSpeed;
+		_pitch += -rotation.y * Time.deltaTime * rotateSpeed;
 
 		_pitch = Mathf.Clamp(_pitch, minVerticalRotation, maxVerticalRotation);
 

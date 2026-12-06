@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
 		_zoomAction = _inputs.Player.Zoom;
 
 		Cursor.lockState =  CursorLockMode.Locked;
+
+		orbitalCamera.SetTarget(transform);
 	}
 
 	protected void OnEnable()
