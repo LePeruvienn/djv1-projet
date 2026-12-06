@@ -52,6 +52,8 @@ MonoBehaviour:
   rotateSpeed: 15
   maxVerticalRotation: 80
   minVerticalRotation: -80
+  smoothTime: 0.05
+  targetVerticalOffset: 1.36
 --- !u!1 &1520568279377929562
 GameObject:
   m_ObjectHideFlags: 0
