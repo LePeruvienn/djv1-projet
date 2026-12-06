@@ -10,13 +10,13 @@ public class PlayerMovement : MonoBehaviour
 	};
 
 	[Header("Speed")]
-	[SerializeField, Min(0f)] private float walkSpeed = 2f;
+	[SerializeField, Min(0f)] private float walkSpeed = 1.5f;
 	[SerializeField, Min(0f)] private float runSpeed = 3;
-	[SerializeField, Min(0f)] private float rotateSpeed = 1f;
+	[SerializeField, Min(0f)] private float rotateSpeed = 5f;
 
 	[Header("Acceleration / Deceleration")]
-	[SerializeField, Min(0f)] private float acceleration = 2f;
-	[SerializeField, Min(0f)] private float deceleration = 3f;
+	[SerializeField, Min(0f)] private float acceleration = 20f;
+	[SerializeField, Min(0f)] private float deceleration = 30f;
 
 	[Header("Rotation")]
 	[SerializeField] private RotationMode rotationMode = RotationMode.FromInput;
