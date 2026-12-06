@@ -8,6 +8,10 @@ public class PlayerAnimator : MonoBehaviour
 	private static readonly int _moveXAxisHash = Animator.StringToHash("MoveXAxis");
 	private static readonly int _moveYAxisHash = Animator.StringToHash("MoveYAxis");
 
+	private static readonly int _havePistol = Animator.StringToHash("HavePistol");
+	private static readonly int _pistolShoot = Animator.StringToHash("PistolShoot");
+
+
 	private void OnValidate()
 	{
 		if (animator == null)
@@ -25,5 +29,15 @@ public class PlayerAnimator : MonoBehaviour
 	{
 		animator.SetFloat(_moveXAxisHash, move.x, damping, Time.deltaTime);
 		animator.SetFloat(_moveYAxisHash, move.y, damping, Time.deltaTime);
+	}
+
+	public void SetHavePistol(bool value)
+	{
+		animator.SetBool(_havePistol, value);
+	}
+
+	public void PistolShoot()
+	{
+		animator.SetTrigger(_pistolShoot);
 	}
 }
