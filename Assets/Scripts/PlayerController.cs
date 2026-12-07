@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] private OrbitalCamera orbitalCamera = null;
 	[SerializeField] private Transform cameraTarget = null;
 
+	[Header("Start Weapon")]
+	[SerializeField] private WeaponData startWeapon = null;
+
 	// Input System
 	private PlayerInputs _inputs = null;
 	private InputAction _jumpAction = null;
@@ -16,6 +19,7 @@ public class PlayerController : MonoBehaviour
 	private InputAction _zoomAction = null;
 	private InputAction _aimAction = null;
 	private InputAction _shootAction = null;
+	private InputAction _reloadAction = null;
 
 	// components
 	private PlayerMovement _playerMovement = null;
@@ -44,10 +48,14 @@ public class PlayerController : MonoBehaviour
 		_zoomAction = _inputs.Player.Zoom;
 		_aimAction = _inputs.Player.Aim;
 		_shootAction = _inputs.Player.Shoot;
+		_reloadAction = _inputs.Player.Reload;
 
 		Cursor.lockState =  CursorLockMode.Locked;
 
 		orbitalCamera.SetTarget(cameraTarget);
+
+		if (startWeapon != null)
+			_playerWeapon.Equip(startWeapon);
 	}
 
 	protected void OnEnable()
@@ -70,14 +78,20 @@ public class PlayerController : MonoBehaviour
 	private void HandleWeapon()
 	{
 		bool isAiming = _aimAction.IsPressed();
+		bool isShooting = _shootAction.IsPressed();
+		bool reloadPressed = _reloadAction.WasPressedThisFrame();
 
-		_playerWeapon.SetIsAiming(isAiming);
+		_playerWeapon.UpdateAiming(isAiming);
+		_playerWeapon.UpdateShooting(isShooting);
+		_playerWeapon.UpdateCooldowns();
 
-		if (isAiming)
+		if (reloadPressed)
 		{
-			bool isShooting = _shootAction.IsPressed();
-			_playerWeapon.SetIsShooting(isShooting);
+			_playerWeapon.Reload(5);
+		}
 
+		if (_playerWeapon.IsAiming)
+		{
 			// Update vertical position for animation blend
 			_playerWeapon.UpdateVerticalRotationFromCamera(orbitalCamera);
 		}

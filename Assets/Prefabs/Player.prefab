@@ -76,6 +76,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   orbitalCamera: {fileID: 0}
   cameraTarget: {fileID: 4596634028173663259}
+  startWeapon: {fileID: 11400000, guid: ae212f59a0f2486f99cbbb204ad546c4, type: 2}
 --- !u!114 &2926458317144392492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91,6 +92,7 @@ MonoBehaviour:
   walkSpeed: 1.5
   runSpeed: 3
   rotateSpeed: 10
+  quickRotateSpeed: 10
   acceleration: 20
   deceleration: 30
   rotationMode: 1
@@ -120,7 +122,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 105c932605f44cb7d8acfc9b4137c1bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
-  weaponOrigin: {fileID: 0}
+  weaponOrigin: {fileID: 1229739024502458300}
+--- !u!1 &7972415010578581540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1229739024502458300}
+  m_Layer: 0
+  m_Name: WeaponOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1229739024502458300
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7972415010578581540}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.6064449, y: 0.7903344, z: 0.05305708, w: -0.06914533}
+  m_LocalPosition: {x: -0.0355, y: 0.0805, z: 0.016}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6406171029721336733}
+  m_LocalEulerAnglesHint: {x: -180, y: 10, z: 105}
 --- !u!1001 &5332254318048656937
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -179,7 +212,10 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 45b23efc233e2b7ab9ee3daf303b3f8a, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1231931932559111604, guid: 7adda0ae93b23ad1bad768018187d70e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1229739024502458300}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7adda0ae93b23ad1bad768018187d70e, type: 3}
 --- !u!95 &1771441484442469304 stripped
@@ -190,5 +226,10 @@ Animator:
 --- !u!4 &5653495763488496066 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7adda0ae93b23ad1bad768018187d70e, type: 3}
+  m_PrefabInstance: {fileID: 5332254318048656937}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6406171029721336733 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1231931932559111604, guid: 7adda0ae93b23ad1bad768018187d70e, type: 3}
   m_PrefabInstance: {fileID: 5332254318048656937}
   m_PrefabAsset: {fileID: 0}

@@ -5,7 +5,8 @@ public class PlayerWeapon : MonoBehaviour
 	[SerializeField] private Transform weaponOrigin;
 
 	// internals
-	private GameObject _weaponInstance = null;
+	private GameObject _weaponObject = null;
+	private Weapon _weaponInstance = null;
 
 	private bool _isAiming = false;
 	private bool _isShooting = false;
@@ -16,6 +17,7 @@ public class PlayerWeapon : MonoBehaviour
 
 	// getters
 	public bool IsAiming => _isAiming;
+	public bool HaveWeapon => (_weaponInstance != null);
 
 	private void Awake()
 	{
@@ -38,38 +40,72 @@ public class PlayerWeapon : MonoBehaviour
 		UpdatePlayerRotationMode(_isAiming);
 	}
 
+	private void Shoot()
+	{
+		if (HaveWeapon == false)
+		{
+			return;
+		}
+
+		bool sucess = _weaponInstance.Fire(out Vector3 dir);
+
+		Debug.Log($"Shoot : {sucess} : {_weaponInstance.BulletAmount} : {_weaponInstance.Status}");
+
+		if (sucess)
+		{
+			_playerAnimator.PistolShoot();
+		}
+	}
+
 	private void UpdatePlayerRotationMode(bool isAiming)
 	{
 		_playerMovement.SetRotationMode(isAiming ?
 			PlayerMovement.RotationMode.FromCamera : PlayerMovement.RotationMode.FromInput);
 	}
 
-	public void SetIsAiming(bool value)
+	public void UpdateAiming(bool value)
 	{
+		if(HaveWeapon == false)
+		{
+			value = false;
+		}
+
 		if (_isAiming == value)
 		{
 			return;
 		}
 
 		_playerAnimator.SetHavePistol(value);
-	
 		UpdatePlayerRotationMode(value);
-
 		_playerMovement.QuickRotateSpeedEnabled = value;
 
 		_isAiming = value;
 	}
 
-	public void SetIsShooting(bool value)
+	public void UpdateShooting(bool value)
 	{
-		if (_isShooting == value)
+		// Cannot shoot if we are not aiming and having a weapon
+		if (_isAiming == false || HaveWeapon == false)
 		{
-			return;
+			value = false;
 		}
 
-		_playerAnimator.PistolShoot();
+		if(value)
+		{
+			Shoot();
+		}
 
 		_isShooting = value;
+	}
+
+	public void UpdateCooldowns()
+	{
+		_weaponInstance.UpdateCooldowns(Time.deltaTime);
+
+		if (_weaponInstance.Status != Weapon.State.Reloading)
+		{
+			_playerAnimator.SetIsReloading(false);
+		}
 	}
 
 	public void UpdateVerticalRotationFromCamera(OrbitalCamera camera)
@@ -82,8 +118,6 @@ public class PlayerWeapon : MonoBehaviour
 		float clampedRotation = Mathf.Clamp(normalizedRotation, -90f, 90f);
 		float verticalRotation = (clampedRotation + 90f) / 180f;
 
-		Debug.Log($"{rotationX}, {clampedRotation}, {verticalRotation}");
-
 		_playerAnimator.SetVerticalRotation(verticalRotation);
 	}
 
@@ -91,26 +125,47 @@ public class PlayerWeapon : MonoBehaviour
 	{
 		if (_weaponInstance != null)
 		{
-			Destroy(_weaponInstance);
-			_weaponInstance = null;
+			Destroy(_weaponObject);
+			_weaponObject = null;
+			_weaponInstance = null; // maybe have 1 instance for evry object ???
 		}
 	}
 	
-	public void Equip(WeaponData weapon)
+	public void Equip(WeaponData data)
 	{
-		_weaponInstance = Instantiate(weapon.Prefab, Vector3.zero, Quaternion.identity, weaponOrigin);
-
-		if (_weaponInstance == null)
+		if (data == null)
 		{
-			Debug.LogError("Failed to Instantiate Weapon Prefab");
+			Debug.LogError("Tried to Equiped a new weapon with null data.");
+			return;
 		}
+
+		_weaponInstance = new Weapon(data);
+
+		_weaponObject = Instantiate(data.Prefab, Vector3.zero, Quaternion.identity, weaponOrigin);
+		_weaponObject.transform.localPosition = Vector3.zero;
+		_weaponObject.transform.localRotation = Quaternion.identity;
+
+		if (_weaponObject == null || _weaponInstance == null)
+		{
+			Debug.LogError("Failed to Equip Weapon");
+			return;
+		}
+
+		Debug.Log($"Player Equipped Weapon : {data.Label}");
 	}
 
-	public void Shoot()
+	public void Reload(int bulletAmount)
 	{
-		if (_isAiming == false)
+		if(HaveWeapon == false)
+		{
 			return;
+		}
 
-		_playerAnimator.PistolShoot();
+		bool sucess = _weaponInstance.StartReload(bulletAmount);
+
+		if(sucess)
+		{
+			_playerAnimator.SetIsReloading(true);
+		}
 	}
 }

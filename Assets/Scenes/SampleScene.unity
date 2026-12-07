@@ -1143,7 +1143,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7384420276356395789, guid: 64a7cb6100ea26b3c98c260f41c03d34, type: 3}
       propertyPath: verticalOffset
-      value: 1.13
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7384420276356395789, guid: 64a7cb6100ea26b3c98c260f41c03d34, type: 3}
       propertyPath: maxCameraDistance

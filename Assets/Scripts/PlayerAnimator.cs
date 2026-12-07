@@ -10,10 +10,11 @@ public class PlayerAnimator : MonoBehaviour
 	private static readonly int _moveXAxisHash = Animator.StringToHash("MoveXAxis");
 	private static readonly int _moveYAxisHash = Animator.StringToHash("MoveYAxis");
 
-	private static readonly int _havePistol = Animator.StringToHash("HavePistol");
-	private static readonly int _pistolShoot = Animator.StringToHash("PistolShoot");
+	private static readonly int _havePistolHash = Animator.StringToHash("HavePistol");
+	private static readonly int _pistolShootHash = Animator.StringToHash("PistolShoot");
+	private static readonly int _isReloadingHash = Animator.StringToHash("isReloading");
 
-	private static readonly int _verticalRotation = Animator.StringToHash("VerticalRotation");
+	private static readonly int _verticalRotationHash = Animator.StringToHash("VerticalRotation");
 
 	private void OnValidate()
 	{
@@ -41,12 +42,12 @@ public class PlayerAnimator : MonoBehaviour
 
 	public void SetHavePistol(bool value)
 	{
-		animator.SetBool(_havePistol, value);
+		animator.SetBool(_havePistolHash, value);
 	}
 
 	public void PistolShoot()
 	{
-		animator.SetTrigger(_pistolShoot);
+		animator.SetTrigger(_pistolShootHash);
 	}
 
 	public void SetVerticalRotation(float value)
@@ -56,6 +57,11 @@ public class PlayerAnimator : MonoBehaviour
 			Debug.LogWarning("Player Animator vertical rotation bad value");
 		}
 
-		animator.SetFloat(_verticalRotation, Mathf.Clamp01(value));
+		animator.SetFloat(_verticalRotationHash, Mathf.Clamp01(value));
+	}
+
+	public void SetIsReloading(bool value)
+	{
+		animator.SetBool(_isReloadingHash, value);
 	}
 }

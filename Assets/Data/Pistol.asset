@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88e158040169b17dda62b09cfaeb42f4, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  prefab: {fileID: 0}
-  damage: 0
-  capacity: 0
-  accuracy: 0.34
-  reloadDuration: 0
-  shootCooldown: 0
+  label: Glock-18
+  prefab: {fileID: 7169659565754022017, guid: 756e8fa7285cc1261aa9d22be316335b, type: 3}
+  damage: 1
+  capacity: 10
+  accuracy: 0.887
+  reloadDuration: 3
+  shootCooldown: 0.5
+  holdToShoot: 0
