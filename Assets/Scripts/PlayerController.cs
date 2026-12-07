@@ -3,8 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-	[Header("References")]
-	[SerializeField] private OrbitalCamera orbitalCamera;
+	[Header("Camera References")]
+	[SerializeField] private OrbitalCamera orbitalCamera = null;
+	[SerializeField] private Transform cameraTarget = null;
 
 	// Input System
 	private PlayerInputs _inputs = null;
@@ -13,9 +14,11 @@ public class PlayerController : MonoBehaviour
 	private InputAction _moveAction = null;
 	private InputAction _sprintAction = null;
 	private InputAction _zoomAction = null;
+	private InputAction _aimAction = null;
 
 	// components
-	private PlayerMovement _playerMovement;
+	private PlayerMovement _playerMovement = null;
+	private PlayerWeapon _playerWeapon = null;
 
 	protected void Awake()
 	{
@@ -25,6 +28,7 @@ public class PlayerController : MonoBehaviour
 			Debug.LogError("Failed to construct PlayerInputs instance.");
 
 		_playerMovement = GetComponent<PlayerMovement>();
+		_playerWeapon = GetComponent<PlayerWeapon>();
 
 		if (orbitalCamera == null)
 			Debug.LogError("Orbital Camera is null");
@@ -37,10 +41,11 @@ public class PlayerController : MonoBehaviour
 		_moveAction = _inputs.Player.Move;
 		_sprintAction = _inputs.Player.Sprint;
 		_zoomAction = _inputs.Player.Zoom;
+		_aimAction = _inputs.Player.Aim;
 
 		Cursor.lockState =  CursorLockMode.Locked;
 
-		orbitalCamera.SetTarget(transform);
+		orbitalCamera.SetTarget(cameraTarget);
 	}
 
 	protected void OnEnable()
@@ -57,6 +62,19 @@ public class PlayerController : MonoBehaviour
 	{
 		HandleOrbitalCamera();
 		HandleMovement();
+		HandleAiming();
+	}
+
+	private void HandleAiming()
+	{
+		bool isAiming = _aimAction.IsPressed();
+
+		_playerWeapon.SetIsAiming(isAiming);
+
+		if (isAiming)
+		{
+			_playerWeapon.UpdateVerticalRotationFromCamera(orbitalCamera);
+		}
 	}
 
 	private void HandleMovement()

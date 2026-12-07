@@ -13,6 +13,7 @@ public class PlayerAnimator : MonoBehaviour
 	private static readonly int _havePistol = Animator.StringToHash("HavePistol");
 	private static readonly int _pistolShoot = Animator.StringToHash("PistolShoot");
 
+	private static readonly int _verticalRotation = Animator.StringToHash("VerticalRotation");
 
 	private void OnValidate()
 	{
@@ -46,5 +47,15 @@ public class PlayerAnimator : MonoBehaviour
 	public void PistolShoot()
 	{
 		animator.SetTrigger(_pistolShoot);
+	}
+
+	public void SetVerticalRotation(float value)
+	{
+		if (value > 1f || value < 0f)
+		{
+			Debug.LogWarning("Player Animator vertical rotation bad value");
+		}
+
+		animator.SetFloat(_verticalRotation, Mathf.Clamp01(value));
 	}
 }

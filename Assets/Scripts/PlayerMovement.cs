@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-	enum RotationMode
+	public enum RotationMode
 	{
 		FromInput,
 		FromCamera,
@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField, Min(0f)] private float walkSpeed = 1.5f;
 	[SerializeField, Min(0f)] private float runSpeed = 3;
 	[SerializeField, Min(0f)] private float rotateSpeed = 5f;
+	[SerializeField, Min(0f)] private float quickRotateSpeed = 10f;
 
 	[Header("Acceleration / Deceleration")]
 	[SerializeField, Min(0f)] private float acceleration = 20f;
@@ -27,12 +28,21 @@ public class PlayerMovement : MonoBehaviour
 
 	// Internals
 	private Vector2 _currentVelocity = Vector2.zero;
+	private bool _quickRotateSpeedEnabled = false;
 
 	// Getters
 	public float WalkSpeed => walkSpeed;
 	public float RunSpeed => runSpeed;
 	public float Acceleration => acceleration;
 	public float RotateSpeed => rotateSpeed;
+	public float QuickRotateSpeed => rotateSpeed;
+
+	// get & set
+	public bool QuickRotateSpeedEnabled
+	{
+		get { return _quickRotateSpeedEnabled; }
+		set { _quickRotateSpeedEnabled = value; }
+	}
 
 	private void Awake()
 	{
@@ -56,7 +66,9 @@ public class PlayerMovement : MonoBehaviour
 
 	private void RotateTowards(Vector2 dir)
 	{
-		float delta = rotateSpeed * Time.deltaTime;
+		float currentRotateSpeed = _quickRotateSpeedEnabled ? quickRotateSpeed : rotateSpeed;
+
+		float delta = currentRotateSpeed * Time.deltaTime;
 		Vector3 dir3 = new Vector3(dir.x, 0f, dir.y);
 
 		Vector3 newDirection = Vector3.RotateTowards(transform.forward, dir3, delta, 0.0f);
@@ -97,18 +109,24 @@ public class PlayerMovement : MonoBehaviour
 				RotateTowards(moveDir);
 				float moveStep = Mathf.Clamp01(moveDir.magnitude); // expensive ???
 
-				// animator move axis
+				// animator move axis, we are always moving forward/backwards
 				_playerAnimator.SetMoveAxis(0f, moveStep); // may be bad
 				break;
 
 			case RotationMode.FromCamera:
-				Vector3 cameraForward = camera.PlanarForward;
-				if (moveDir != Vector2.zero) // only rotate when input
-					RotateTowards(new Vector2(cameraForward.x, cameraForward.z));
 
-				// Animator move axis
+				// Always looking in camera direction
+				Vector3 cameraForward = camera.PlanarForward;
+				RotateTowards(new Vector2(cameraForward.x, cameraForward.z));
+
+				// Animator move axis depedends on input
 				_playerAnimator.SetMoveAxis(input.x, input.y);
 				break;
 		}
+	}
+
+	public void SetRotationMode(RotationMode mode)
+	{
+		rotationMode = mode;
 	}
 }

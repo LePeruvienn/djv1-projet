@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7207803940622150823}
   - component: {fileID: 2926458317144392492}
   - component: {fileID: 7794812673633789413}
+  - component: {fileID: 8758206265857574196}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -74,6 +75,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   orbitalCamera: {fileID: 0}
+  cameraTarget: {fileID: 4596634028173663259}
 --- !u!114 &2926458317144392492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,8 +88,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 292c5a234da1b1c68a930b5df27a63ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 2
+  walkSpeed: 1.5
+  runSpeed: 3
   rotateSpeed: 10
+  acceleration: 20
+  deceleration: 30
   rotationMode: 1
 --- !u!114 &7794812673633789413
 MonoBehaviour:
@@ -103,6 +108,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   animator: {fileID: 1771441484442469304}
   damping: 0.1
+--- !u!114 &8758206265857574196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763572241979923059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 105c932605f44cb7d8acfc9b4137c1bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
+  weaponOrigin: {fileID: 0}
 --- !u!1001 &5332254318048656937
 PrefabInstance:
   m_ObjectHideFlags: 0

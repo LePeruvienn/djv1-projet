@@ -64,6 +64,12 @@ public class OrbitalCamera : MonoBehaviour
 
 	public void SetTarget(Transform target)
 	{
+		if (target == null)
+		{
+			Debug.LogError("Tried to set a null Transform for OrbitalCamera target.");
+			return;
+		}
+
 		_target = target;
 	}
 
