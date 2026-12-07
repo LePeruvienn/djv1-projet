@@ -17,7 +17,8 @@ public class OrbitalCamera : MonoBehaviour
 
 	[Header("Follow Target")]
 	[SerializeField, Min(0f)] private float smoothTime = 0.05f;
-	[SerializeField, Range(-2f, 2f)] private float targetVerticalOffset = 0f;
+	[SerializeField, Range(-2f, 2f)] private float verticalOffset = 0f;
+	[SerializeField] private Vector3 targetOffset = Vector3.zero; // tov remove ?
 
 	// rotation
 	private float _yaw = 0f;
@@ -56,8 +57,9 @@ public class OrbitalCamera : MonoBehaviour
 	
 		Vector3 velocity = Vector3.zero;
 
-		Vector3 target = _target.transform.position;
-		target.y += targetVerticalOffset;
+		Vector3 target = _target.transform.position + targetOffset;
+
+		target.y += verticalOffset;
 
 		transform.position = Vector3.SmoothDamp(transform.position, target, ref velocity, smoothTime);
 	}

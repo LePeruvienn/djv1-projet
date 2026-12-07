@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
 	private InputAction _sprintAction = null;
 	private InputAction _zoomAction = null;
 	private InputAction _aimAction = null;
+	private InputAction _shootAction = null;
 
 	// components
 	private PlayerMovement _playerMovement = null;
@@ -42,6 +43,7 @@ public class PlayerController : MonoBehaviour
 		_sprintAction = _inputs.Player.Sprint;
 		_zoomAction = _inputs.Player.Zoom;
 		_aimAction = _inputs.Player.Aim;
+		_shootAction = _inputs.Player.Shoot;
 
 		Cursor.lockState =  CursorLockMode.Locked;
 
@@ -62,10 +64,10 @@ public class PlayerController : MonoBehaviour
 	{
 		HandleOrbitalCamera();
 		HandleMovement();
-		HandleAiming();
+		HandleWeapon();
 	}
 
-	private void HandleAiming()
+	private void HandleWeapon()
 	{
 		bool isAiming = _aimAction.IsPressed();
 
@@ -73,6 +75,10 @@ public class PlayerController : MonoBehaviour
 
 		if (isAiming)
 		{
+			bool isShooting = _shootAction.IsPressed();
+			_playerWeapon.SetIsShooting(isShooting);
+
+			// Update vertical position for animation blend
 			_playerWeapon.UpdateVerticalRotationFromCamera(orbitalCamera);
 		}
 	}

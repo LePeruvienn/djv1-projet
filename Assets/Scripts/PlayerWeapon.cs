@@ -4,9 +4,11 @@ public class PlayerWeapon : MonoBehaviour
 {
 	[SerializeField] private Transform weaponOrigin;
 
+	// internals
 	private GameObject _weaponInstance = null;
 
 	private bool _isAiming = false;
+	private bool _isShooting = false;
 
 	// components
 	private PlayerAnimator _playerAnimator = null;
@@ -42,7 +44,6 @@ public class PlayerWeapon : MonoBehaviour
 			PlayerMovement.RotationMode.FromCamera : PlayerMovement.RotationMode.FromInput);
 	}
 
-	// temp
 	public void SetIsAiming(bool value)
 	{
 		if (_isAiming == value)
@@ -57,6 +58,18 @@ public class PlayerWeapon : MonoBehaviour
 		_playerMovement.QuickRotateSpeedEnabled = value;
 
 		_isAiming = value;
+	}
+
+	public void SetIsShooting(bool value)
+	{
+		if (_isShooting == value)
+		{
+			return;
+		}
+
+		_playerAnimator.PistolShoot();
+
+		_isShooting = value;
 	}
 
 	public void UpdateVerticalRotationFromCamera(OrbitalCamera camera)
@@ -91,5 +104,13 @@ public class PlayerWeapon : MonoBehaviour
 		{
 			Debug.LogError("Failed to Instantiate Weapon Prefab");
 		}
+	}
+
+	public void Shoot()
+	{
+		if (_isAiming == false)
+			return;
+
+		_playerAnimator.PistolShoot();
 	}
 }
