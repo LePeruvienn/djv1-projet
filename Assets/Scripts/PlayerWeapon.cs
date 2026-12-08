@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
-	[SerializeField] private Transform weaponOrigin;
+	[SerializeField] private Transform weaponOrigin = null;
+	[SerializeField] private Transform aimHitPoint = null;
 
 	// internals
 	private GameObject _weaponObject = null;
@@ -70,6 +71,8 @@ public class PlayerWeapon : MonoBehaviour
 			value = false;
 		}
 
+		_playerAnimator.EnableIKAimConstraints(value && _weaponInstance.Status != Weapon.State.Reloading);
+
 		if (_isAiming == value)
 		{
 			return;
@@ -80,6 +83,12 @@ public class PlayerWeapon : MonoBehaviour
 		_playerMovement.QuickRotateSpeedEnabled = value;
 
 		_isAiming = value;
+	}
+
+	public void UpdateAimHitPoint(OrbitalCamera orbital)
+	{
+		orbital.PerformRaycast(out RaycastHit hit);
+		aimHitPoint.position = hit.point;
 	}
 
 	public void UpdateShooting(bool value)

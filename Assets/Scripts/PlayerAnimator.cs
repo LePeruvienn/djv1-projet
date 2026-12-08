@@ -1,9 +1,15 @@
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 
 public class PlayerAnimator : MonoBehaviour
 {
+	[Header("Classic Animations")]
 	[SerializeField] private Animator animator = null;
 	[SerializeField] private float damping = 1f;
+
+	[Header("Aim IK Constraints")]
+	[SerializeField] private Rig aimRigConstraint = null;
+	[SerializeField, Range(0f, 1f)] private float aimRigConstraintWeight = 1f;
 
 	private static readonly int _moveSpeedHash = Animator.StringToHash("MoveSpeed");
 
@@ -22,6 +28,11 @@ public class PlayerAnimator : MonoBehaviour
 		{
 			Debug.LogError("PlayerAnimator have not Animator reference!!");
 		}
+	}
+
+	private void Start()
+	{
+		EnableIKAimConstraints(false);
 	}
 
 	public void SetMoveSpeed(float speed)
@@ -63,5 +74,10 @@ public class PlayerAnimator : MonoBehaviour
 	public void SetIsReloading(bool value)
 	{
 		animator.SetBool(_isReloadingHash, value);
+	}
+
+	public void EnableIKAimConstraints(bool enabled = true)
+	{
+		aimRigConstraint.weight = enabled ? aimRigConstraintWeight : 0f;
 	}
 }

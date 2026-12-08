@@ -31,6 +31,9 @@ public class OrbitalCamera : MonoBehaviour
 	[SerializeField, Min(0f)] private float aimingDistance = 0f;
 	[SerializeField] private Vector2 aimingOffset = Vector2.zero;
 
+	[Header("Raycast")]
+	[SerializeField] private LayerMask raycastLayerMask;
+
 	// internals
 	private float _yaw = 0f;
 	private float _pitch = 0f;
@@ -153,5 +156,21 @@ public class OrbitalCamera : MonoBehaviour
 	{
 		Vector3 dir = PlanarForward * input.y + PlanarRight * input.x;
 		return Vector3.ClampMagnitude(dir, 1f);
+	}
+
+	public bool PerformRaycast(out RaycastHit hit, float maxDistance = 100f)
+	{
+		Vector3 position = orbital.transform.position;
+		Vector3 forward = orbital.transform.forward;
+
+		if(Physics.Raycast(position, forward, out hit, maxDistance, raycastLayerMask))
+		{
+			Debug.DrawRay(position, forward * maxDistance, Color.yellow);
+			return true;
+		}
+
+		hit.point = position + (forward * maxDistance);
+
+		return false;
 	}
 }

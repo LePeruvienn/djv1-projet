@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
 	[Header("Start Weapon")]
 	[SerializeField] private WeaponData startWeapon = null;
 
+	[Header("Debug")]
+	[SerializeField] private Transform hitPoint = null;
+
 	// Input System
 	private PlayerInputs _inputs = null;
 	private InputAction _jumpAction = null;
@@ -82,6 +85,7 @@ public class PlayerController : MonoBehaviour
 		bool reloadPressed = _reloadAction.WasPressedThisFrame();
 
 		_playerWeapon.UpdateAiming(isAiming);
+		_playerWeapon.UpdateAimHitPoint(orbitalCamera);
 		_playerWeapon.UpdateShooting(isShooting);
 		_playerWeapon.UpdateCooldowns();
 
