@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Weapon
+public class WeaponModel
 {
 	public enum State
 	{
@@ -26,7 +26,7 @@ public class Weapon
 	public bool CanFire => (_state != State.OnCooldown && _state != State.Reloading && _bulletAmount > 0);
 
 
-	public Weapon(WeaponData data)
+	public WeaponModel(WeaponData data)
 	{
 		_data = data;
 

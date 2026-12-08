@@ -13,10 +13,14 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   label: Glock-18
-  prefab: {fileID: 7169659565754022017, guid: 756e8fa7285cc1261aa9d22be316335b, type: 3}
+  prefab: {fileID: 920288874740993920, guid: 85f436e0af9a0cb2dba148667933f016, type: 3}
   damage: 1
   capacity: 10
   accuracy: 0.887
+  bulletSpeed: 100
   reloadDuration: 3
   shootCooldown: 0.5
   holdToShoot: 0
+  shootParticules: {fileID: 198234346748616026, guid: 51f929966ab6ae70f8fa87a140d6ba87, type: 3}
+  impactParticules: {fileID: 8258444156076565229, guid: ee3345afcb18af9f4ac25068201bb5cb, type: 3}
+  bulletTrail: {fileID: 2592416335119401529, guid: 7702f6c5e4fad94fc99cedcff6e41185, type: 3}

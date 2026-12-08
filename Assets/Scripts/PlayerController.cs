@@ -10,9 +10,6 @@ public class PlayerController : MonoBehaviour
 	[Header("Start Weapon")]
 	[SerializeField] private WeaponData startWeapon = null;
 
-	[Header("Debug")]
-	[SerializeField] private Transform hitPoint = null;
-
 	// Input System
 	private PlayerInputs _inputs = null;
 	private InputAction _jumpAction = null;
@@ -92,12 +89,6 @@ public class PlayerController : MonoBehaviour
 		if (reloadPressed)
 		{
 			_playerWeapon.Reload(5);
-		}
-
-		if (_playerWeapon.IsAiming)
-		{
-			// Update vertical position for animation blend
-			_playerWeapon.UpdateVerticalRotationFromCamera(orbitalCamera);
 		}
 
 		// Set camera horizontal offset for better aiming

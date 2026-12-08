@@ -2,15 +2,31 @@ using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
+	private class AimRacycastHit
+	{
+		public Vector3 point;
+		public Vector3 normal;
+		public bool haveImpact;
+
+		public AimRacycastHit(Vector3 point, Vector3 normal, bool haveImpact)
+		{
+			this.point = point;
+			this.normal = normal;
+			this.haveImpact = haveImpact;
+		}
+	}
+
+	[Header("References")]
 	[SerializeField] private Transform weaponOrigin = null;
-	[SerializeField] private Transform aimHitPoint = null;
+	[SerializeField] private Transform aimHitPoint = null; // this is used for the IK constraints
 
 	// internals
-	private GameObject _weaponObject = null;
-	private Weapon _weaponInstance = null;
+	private WeaponController _weapon = null;
 
 	private bool _isAiming = false;
 	private bool _isShooting = false;
+
+	private AimRacycastHit _lastAimHitPoint = null;
 
 	// components
 	private PlayerAnimator _playerAnimator = null;
@@ -18,7 +34,7 @@ public class PlayerWeapon : MonoBehaviour
 
 	// getters
 	public bool IsAiming => _isAiming;
-	public bool HaveWeapon => (_weaponInstance != null);
+	public bool HaveWeapon => _weapon != null;
 
 	private void Awake()
 	{
@@ -44,15 +60,13 @@ public class PlayerWeapon : MonoBehaviour
 	private void Shoot()
 	{
 		if (HaveWeapon == false)
-		{
 			return;
-		}
 
-		bool sucess = _weaponInstance.Fire(out Vector3 dir);
+		bool success = _weapon.FireAt(_lastAimHitPoint.point,
+		                              _lastAimHitPoint.normal,
+		                              _lastAimHitPoint.haveImpact);
 
-		Debug.Log($"Shoot : {sucess} : {_weaponInstance.BulletAmount} : {_weaponInstance.Status}");
-
-		if (sucess)
+		if (success)
 		{
 			_playerAnimator.PistolShoot();
 		}
@@ -71,7 +85,7 @@ public class PlayerWeapon : MonoBehaviour
 			value = false;
 		}
 
-		_playerAnimator.EnableIKAimConstraints(value && _weaponInstance.Status != Weapon.State.Reloading);
+		_playerAnimator.EnableIKAimConstraints(value && _weapon.Status != WeaponModel.State.Reloading);
 
 		if (_isAiming == value)
 		{
@@ -87,8 +101,22 @@ public class PlayerWeapon : MonoBehaviour
 
 	public void UpdateAimHitPoint(OrbitalCamera orbital)
 	{
-		orbital.PerformRaycast(out RaycastHit hit);
+		bool haveImpact = orbital.PerformRaycast(out RaycastHit hit);
+
+		// Update position from hit (even if there is not hit, it will be the farest position)
 		aimHitPoint.position = hit.point;
+
+		// Then we update AimRacycastHit
+		if (_lastAimHitPoint == null)
+		{
+			_lastAimHitPoint = new AimRacycastHit(hit.point, hit.normal, haveImpact);
+		}
+		else
+		{
+			_lastAimHitPoint.point = hit.point;
+			_lastAimHitPoint.normal = hit.normal;
+			_lastAimHitPoint.haveImpact = haveImpact;
+		}
 	}
 
 	public void UpdateShooting(bool value)
@@ -109,54 +137,31 @@ public class PlayerWeapon : MonoBehaviour
 
 	public void UpdateCooldowns()
 	{
-		_weaponInstance.UpdateCooldowns(Time.deltaTime);
+		_weapon.UpdateCooldowns(Time.deltaTime);
 
-		if (_weaponInstance.Status != Weapon.State.Reloading)
+		if (_weapon.Status != WeaponModel.State.Reloading)
 		{
 			_playerAnimator.SetIsReloading(false);
 		}
 	}
 
-	public void UpdateVerticalRotationFromCamera(OrbitalCamera camera)
-	{
-		float rotationX = camera.transform.localEulerAngles.x;
-		
-		// Set value between -180f and 180f
-		float normalizedRotation = -1 * Mathf.DeltaAngle(0f, rotationX);
-
-		float clampedRotation = Mathf.Clamp(normalizedRotation, -90f, 90f);
-		float verticalRotation = (clampedRotation + 90f) / 180f;
-
-		_playerAnimator.SetVerticalRotation(verticalRotation);
-	}
-
 	public void DropCurrent()
 	{
-		if (_weaponInstance != null)
+		if (HaveWeapon)
 		{
-			Destroy(_weaponObject);
-			_weaponObject = null;
-			_weaponInstance = null; // maybe have 1 instance for evry object ???
+			_weapon.Destroy();
+			_weapon = null;
 		}
 	}
 	
 	public void Equip(WeaponData data)
 	{
-		if (data == null)
+		// Create new instance from data
+		_weapon = new WeaponController(data, weaponOrigin);
+
+		if (_weapon == null)
 		{
-			Debug.LogError("Tried to Equiped a new weapon with null data.");
-			return;
-		}
-
-		_weaponInstance = new Weapon(data);
-
-		_weaponObject = Instantiate(data.Prefab, Vector3.zero, Quaternion.identity, weaponOrigin);
-		_weaponObject.transform.localPosition = Vector3.zero;
-		_weaponObject.transform.localRotation = Quaternion.identity;
-
-		if (_weaponObject == null || _weaponInstance == null)
-		{
-			Debug.LogError("Failed to Equip Weapon");
+			Debug.LogError("Failed to create WeaponController.");
 			return;
 		}
 
@@ -170,7 +175,7 @@ public class PlayerWeapon : MonoBehaviour
 			return;
 		}
 
-		bool sucess = _weaponInstance.StartReload(bulletAmount);
+		bool sucess = _weapon.Reload(bulletAmount);
 
 		if(sucess)
 		{
