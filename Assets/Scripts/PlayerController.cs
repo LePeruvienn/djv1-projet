@@ -95,6 +95,10 @@ public class PlayerController : MonoBehaviour
 			// Update vertical position for animation blend
 			_playerWeapon.UpdateVerticalRotationFromCamera(orbitalCamera);
 		}
+
+		// Set camera horizontal offset for better aiming
+		orbitalCamera.Status = (_playerWeapon.IsAiming) ?
+			OrbitalCamera.State.Aiming : OrbitalCamera.State.Default;
 	}
 
 	private void HandleMovement()
