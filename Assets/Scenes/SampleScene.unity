@@ -246,7 +246,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1771441484442469304, guid: 8727091efd6c35aed9256cc01c5670bc, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:RightForeArm'\n\tTransform
+        'mixamorig:Spine'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform 'mixamorig:RightHand'\n\tTransform
+        'mixamorig:LeftHand'\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:LeftArm'\n\tTransform
+        'mixamorig:RightForeArm'\n\tTransform 'mixamorig:Spine'\n\tand more ..."
       objectReference: {fileID: 0}
     - target: {fileID: 4596634028173663259, guid: 8727091efd6c35aed9256cc01c5670bc, type: 3}
       propertyPath: m_LocalPosition.x
