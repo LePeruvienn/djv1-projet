@@ -24,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
 
 	// Components
 	private CharacterController _characterController = null;
-	private PlayerAnimator _playerAnimator = null;
+	private CharacterAnimator _playerAnimator = null;
 
 	// Internals
 	private Vector2 _currentVelocity = Vector2.zero;
@@ -51,7 +51,7 @@ public class PlayerMovement : MonoBehaviour
 		if (_characterController == null)
 			Debug.LogError("Failed to get CharacterController");
 
-		_playerAnimator = GetComponent<PlayerAnimator>();
+		_playerAnimator = GetComponent<CharacterAnimator>();
 
 		if (_playerAnimator == null)
 			Debug.LogError("Failed to get PlayerAnimator");

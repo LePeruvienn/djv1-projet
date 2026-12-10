@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
-public class PlayerAnimator : MonoBehaviour
+public class CharacterAnimator : MonoBehaviour
 {
-	[Header("Classic Animations")]
+	[Header("Animations")]
 	[SerializeField] private Animator animator = null;
 	[SerializeField] private float damping = 1f;
 
-	[Header("Aim IK Constraints")]
+	[Header("IK Constraints")]
 	[SerializeField] private Rig aimRigConstraint = null;
 	[SerializeField, Range(0f, 1f)] private float aimRigConstraintWeight = 1f;
 
@@ -32,7 +32,10 @@ public class PlayerAnimator : MonoBehaviour
 
 	private void Start()
 	{
-		EnableIKAimConstraints(false);
+		if(aimRigConstraint != null)
+		{
+			EnableIKAimConstraints(false);
+		}
 	}
 
 	public void SetMoveSpeed(float speed)
@@ -78,6 +81,12 @@ public class PlayerAnimator : MonoBehaviour
 
 	public void EnableIKAimConstraints(bool enabled = true)
 	{
+		if (aimRigConstraint == null)
+		{
+			Debug.LogError("Current character has no IK rig.");
+			return;
+		}
+
 		aimRigConstraint.weight = enabled ? aimRigConstraintWeight : 0f;
 	}
 }

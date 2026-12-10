@@ -29,7 +29,7 @@ public class PlayerWeapon : MonoBehaviour
 	private AimRacycastHit _lastAimHitPoint = null;
 
 	// components
-	private PlayerAnimator _playerAnimator = null;
+	private CharacterAnimator _playerAnimator = null;
 	private PlayerMovement _playerMovement = null;
 
 	// getters
@@ -38,7 +38,7 @@ public class PlayerWeapon : MonoBehaviour
 
 	private void Awake()
 	{
-		_playerAnimator = GetComponent<PlayerAnimator>();
+		_playerAnimator = GetComponent<CharacterAnimator>();
 
 		if (_playerAnimator == null)
 			Debug.LogError("Failed to get PlayerAnimator");
