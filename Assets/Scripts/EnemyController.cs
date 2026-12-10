@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class KillerController : MonoBehaviour
+public class EnemyController : MonoBehaviour
 {
 	[SerializeField] private Transform target = null;
 
@@ -45,9 +45,12 @@ public class KillerController : MonoBehaviour
 		float forwardness = Vector3.Dot(motion, forward);
 		float rightness   = Vector3.Dot(motion, right);
 
-		Debug.Log($"motion: {motion} ; f:{forwardness}, r:{rightness}");
-
 		_characterAnimator.SetMoveAxis(rightness, forwardness);
 		_characterAnimator.SetMoveSpeed(Velocity.magnitude / Speed);
+	}
+
+	public void TakeDamage(Vector3 hitPoint, int damage)
+	{
+		Debug.Log("Eney Take damage !");
 	}
 }

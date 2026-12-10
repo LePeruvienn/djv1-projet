@@ -8,11 +8,17 @@ public class PlayerWeapon : MonoBehaviour
 		public Vector3 normal;
 		public bool haveImpact;
 
-		public AimRacycastHit(Vector3 point, Vector3 normal, bool haveImpact)
+		public Transform transform;
+
+		public AimRacycastHit(Vector3 point,
+		                      Vector3 normal,
+		                      bool haveImpact,
+		                      Transform transform)
 		{
 			this.point = point;
 			this.normal = normal;
 			this.haveImpact = haveImpact;
+			this.transform = transform;
 		}
 	}
 
@@ -66,10 +72,27 @@ public class PlayerWeapon : MonoBehaviour
 		                              _lastAimHitPoint.normal,
 		                              _lastAimHitPoint.haveImpact);
 
-		if (success)
-		{
-			_playerAnimator.PistolShoot();
-		}
+		// If we  could not fire a bullet, we do not continue
+		if (success == false)
+			return;
+
+		// play shoot animation
+		_playerAnimator.PistolShoot();
+
+		Transform hitTransform = _lastAimHitPoint.transform;
+
+		// Then we want to check if we hit an object
+		if (hitTransform == null)
+			return;
+
+		// IF we hit an object we want to know if it's an enemy
+		GameObject hitObj = hitTransform.gameObject;
+		EnemyController enemy = hitObj.GetComponent<EnemyController>();
+
+		if (enemy == null)
+			return;
+
+		enemy.TakeDamage(_lastAimHitPoint.point, 10);
 	}
 
 	private void UpdatePlayerRotationMode(bool isAiming)
@@ -109,13 +132,14 @@ public class PlayerWeapon : MonoBehaviour
 		// Then we update AimRacycastHit
 		if (_lastAimHitPoint == null)
 		{
-			_lastAimHitPoint = new AimRacycastHit(hit.point, hit.normal, haveImpact);
+			_lastAimHitPoint = new AimRacycastHit(hit.point, hit.normal, haveImpact, hit.transform);
 		}
 		else
 		{
 			_lastAimHitPoint.point = hit.point;
 			_lastAimHitPoint.normal = hit.normal;
 			_lastAimHitPoint.haveImpact = haveImpact;
+			_lastAimHitPoint.transform = hit.transform;
 		}
 	}
 

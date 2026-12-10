@@ -22,6 +22,12 @@ public class CharacterAnimator : MonoBehaviour
 
 	private static readonly int _verticalRotationHash = Animator.StringToHash("VerticalRotation");
 
+	private static readonly int _hitHead = Animator.StringToHash("HitHead");
+	private static readonly int _hitChest = Animator.StringToHash("HitChest");
+	private static readonly int _hitStomach = Animator.StringToHash("HitStomach");
+	private static readonly int _hitShoudlerL = Animator.StringToHash("HitShoulderL");
+	private static readonly int _hitShoudlerR = Animator.StringToHash("HitShoulderR");
+
 	private void OnValidate()
 	{
 		if (animator == null)
@@ -88,5 +94,30 @@ public class CharacterAnimator : MonoBehaviour
 		}
 
 		aimRigConstraint.weight = enabled ? aimRigConstraintWeight : 0f;
+	}
+
+	public void TriggerHitHead()
+	{
+		animator.SetTrigger(_hitHead);
+	}
+
+	public void TriggerHitChest()
+	{
+		animator.SetTrigger(_hitChest);
+	}
+
+	public void TriggerHitStomach()
+	{
+		animator.SetTrigger(_hitStomach);
+	}
+
+	public void TriggerHitShoudlerL()
+	{
+		animator.SetTrigger(_hitShoudlerL);
+	}
+
+	public void TriggerHitShoudlerR()
+	{
+		animator.SetTrigger(_hitShoudlerR);
 	}
 }
