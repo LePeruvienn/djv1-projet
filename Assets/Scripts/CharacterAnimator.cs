@@ -3,14 +3,6 @@ using UnityEngine.Animations.Rigging;
 
 public class CharacterAnimator : MonoBehaviour
 {
-	[Header("Animations")]
-	[SerializeField] private Animator animator = null;
-	[SerializeField] private float damping = 1f;
-
-	[Header("IK Constraints")]
-	[SerializeField] private Rig aimRigConstraint = null;
-	[SerializeField, Range(0f, 1f)] private float aimRigConstraintWeight = 1f;
-
 	private static readonly int _moveSpeedHash = Animator.StringToHash("MoveSpeed");
 
 	private static readonly int _moveXAxisHash = Animator.StringToHash("MoveXAxis");
@@ -27,6 +19,21 @@ public class CharacterAnimator : MonoBehaviour
 	private static readonly int _hitStomach = Animator.StringToHash("HitStomach");
 	private static readonly int _hitShoudlerL = Animator.StringToHash("HitShoulderL");
 	private static readonly int _hitShoudlerR = Animator.StringToHash("HitShoulderR");
+
+	[Header("Animations")]
+	[SerializeField] private Animator animator = null;
+	[SerializeField] private float damping = 1f;
+
+	[Header("IK Constraints")]
+	[SerializeField] private Rig aimRigConstraint = null;
+	[SerializeField, Range(0f, 1f)] private float aimRigConstraintWeight = 1f;
+
+	// getters & setters
+	public bool Enabled
+	{
+		get { return animator.enabled; }
+		set { animator.enabled = value; }
+	}
 
 	private void OnValidate()
 	{

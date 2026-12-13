@@ -21,6 +21,12 @@ public class CharacterNavigation : MonoBehaviour
 		set { _navMeshAgent.speed = value; }
 	}
 
+	public bool Enabled
+	{
+		get { return _navMeshAgent.enabled; }
+		set { _navMeshAgent.enabled = value; }
+	}
+
 	private void Awake()
 	{
 		_navMeshAgent = GetComponent<NavMeshAgent>();
@@ -32,7 +38,10 @@ public class CharacterNavigation : MonoBehaviour
 
 	private void Update()
 	{
-		HandleAnimator();
+		if (Enabled)
+		{
+			HandleAnimator();
+		}
 	}
 
 	private void HandleAnimator()

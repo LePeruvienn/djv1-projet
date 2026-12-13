@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 [RequireComponent(typeof(CharacterNavigation))]
 [RequireComponent(typeof(CharacterAnimator))]
+[RequireComponent(typeof(RagdollController))]
 public class EnemyController : MonoBehaviour
 {
 	[SerializeField] private Transform target;
@@ -19,11 +20,13 @@ public class EnemyController : MonoBehaviour
 	// components
 	private CharacterNavigation _characterNavigation = null;
 	private CharacterAnimator _characterAnimator = null;
+	private RagdollController _ragdollController = null;
 
 	private void Awake()
 	{
 		_characterNavigation = GetComponent<CharacterNavigation>();
 		_characterAnimator = GetComponent<CharacterAnimator>();
+		_ragdollController = GetComponent<RagdollController>();
 
 		if (data != null)
 		{
@@ -42,7 +45,7 @@ public class EnemyController : MonoBehaviour
 
 	private void Update()
 	{
-		if(target != null)
+		if(target != null && _model.IsDead == false)
 		{
 			_characterNavigation.SetDestination(target.position);
 		}
@@ -89,7 +92,9 @@ public class EnemyController : MonoBehaviour
 
 		if (_model.IsDead)
 		{
-			Destroy(gameObject);
+			_characterAnimator.Enabled = false;
+			_ragdollController.Enabled = true;
+			_characterNavigation.Enabled = false;
 		}
 	}
 }
