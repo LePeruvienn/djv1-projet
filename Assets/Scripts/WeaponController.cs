@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 
+using ImpactType = ShootRaycastHit.ImpactType;
+
 public class WeaponController
 {
 	private WeaponData   _data = null;
@@ -44,11 +46,11 @@ public class WeaponController
 		}
 	}
 
-	public bool FireAt(Vector3 hitPoint, Vector3 hitNormal, bool haveImpact)
+	public bool FireAt(Vector3 hitPoint, Vector3 hitNormal, ImpactType impact)
 	{
 		bool sucess = _model.Fire(out Vector3 offset);
 
-		Debug.Log($"Shoot : {sucess} : {_model.BulletAmount} : {_model.Status}");
+		// Debug.Log($"Shoot : {sucess} : {_model.BulletAmount} : {_model.Status}");
 
 		if (sucess == false)
 			return false;
@@ -65,7 +67,7 @@ public class WeaponController
 		TrailRenderer bulletTrail = Object.Instantiate(_data.BulletTrail, _view.BulletOrigin.position, _view.BulletOrigin.rotation);
 
 		// Run coroutine inside Weapon view
-		_view.StartCoroutine(StartTrailing(bulletTrail, hitPoint, hitNormal, haveImpact));
+		_view.StartCoroutine(StartTrailing(bulletTrail, hitPoint, hitNormal, impact));
 
 		return true;
 	}
@@ -75,7 +77,7 @@ public class WeaponController
 		return _model.StartReload(bulletAmount);
 	}
 
-	private IEnumerator StartTrailing(TrailRenderer trail, Vector3 point, Vector3 normal, bool haveImpact)
+	private IEnumerator StartTrailing(TrailRenderer trail, Vector3 point, Vector3 normal, ImpactType impact)
 	{
 		Vector3 startPosition = trail.transform.position;
 		float distance = Vector3.Distance(trail.transform.position, point);
@@ -92,7 +94,7 @@ public class WeaponController
 
 		trail.transform.position = point;
 
-		if (haveImpact)
+		if (impact == ImpactType.Wall)
 		{
 			Object.Instantiate(_data.ImpactParticules, point, Quaternion.LookRotation(normal));
 		}

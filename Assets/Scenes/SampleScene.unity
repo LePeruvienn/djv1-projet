@@ -360,6 +360,18 @@ PrefabInstance:
       propertyPath: orbitalCamera
       value: 
       objectReference: {fileID: 2056553016}
+    - target: {fileID: 8758206265857574196, guid: 8727091efd6c35aed9256cc01c5670bc, type: 3}
+      propertyPath: wallMask.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758206265857574196, guid: 8727091efd6c35aed9256cc01c5670bc, type: 3}
+      propertyPath: entityMask.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758206265857574196, guid: 8727091efd6c35aed9256cc01c5670bc, type: 3}
+      propertyPath: shootLayerMask.m_Bits
+      value: 129
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1250,7 +1262,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2099799258460438443, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.89
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2099799258460438443, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1258,7 +1270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2099799258460438443, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.49
+      value: -7.57
       objectReference: {fileID: 0}
     - target: {fileID: 2099799258460438443, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1294,7 +1306,7 @@ PrefabInstance:
       objectReference: {fileID: 1301897814}
     - target: {fileID: 6334748398795152628, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_Speed
-      value: 2
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 8316799854198514857, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_Name

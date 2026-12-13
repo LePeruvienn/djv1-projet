@@ -2,37 +2,22 @@ using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
-	private class AimRacycastHit
-	{
-		public Vector3 point;
-		public Vector3 normal;
-		public bool haveImpact;
-
-		public Transform transform;
-
-		public AimRacycastHit(Vector3 point,
-		                      Vector3 normal,
-		                      bool haveImpact,
-		                      Transform transform)
-		{
-			this.point = point;
-			this.normal = normal;
-			this.haveImpact = haveImpact;
-			this.transform = transform;
-		}
-	}
-
 	[Header("References")]
 	[SerializeField] private Transform weaponOrigin = null;
 	[SerializeField] private Transform aimHitPoint = null; // this is used for the IK constraints
 
+	[Header("Raycast")]
+	[SerializeField] private LayerMask entityMask;
+	[SerializeField] private LayerMask wallMask;
+
 	// internals
 	private WeaponController _weapon = null;
+	private LayerMask _shootMask = 0; // setted at Start()
 
 	private bool _isAiming = false;
 	private bool _isShooting = false;
 
-	private AimRacycastHit _lastAimHitPoint = null;
+	private ShootRaycastHit _lastShootRaycastHit = null;
 
 	// components
 	private CharacterAnimator _playerAnimator = null;
@@ -60,6 +45,8 @@ public class PlayerWeapon : MonoBehaviour
 		_playerAnimator.SetHavePistol(_isAiming);
 		_playerAnimator.SetVerticalRotation(0.5f);
 
+		_shootMask = entityMask + wallMask;
+
 		UpdatePlayerRotationMode(_isAiming);
 	}
 
@@ -68,9 +55,11 @@ public class PlayerWeapon : MonoBehaviour
 		if (HaveWeapon == false)
 			return;
 
-		bool success = _weapon.FireAt(_lastAimHitPoint.point,
-		                              _lastAimHitPoint.normal,
-		                              _lastAimHitPoint.haveImpact);
+		ShootRaycastHit hit = _lastShootRaycastHit;
+
+		bool success = _weapon.FireAt(hit.Point,
+		                              hit.Normal,
+		                              hit.Impact);
 
 		// If we  could not fire a bullet, we do not continue
 		if (success == false)
@@ -79,20 +68,11 @@ public class PlayerWeapon : MonoBehaviour
 		// play shoot animation
 		_playerAnimator.PistolShoot();
 
-		Transform hitTransform = _lastAimHitPoint.transform;
-
-		// Then we want to check if we hit an object
-		if (hitTransform == null)
-			return;
-
-		// IF we hit an object we want to know if it's an enemy
-		GameObject hitObj = hitTransform.gameObject;
-		EnemyController enemy = hitObj.GetComponent<EnemyController>();
-
-		if (enemy == null)
-			return;
-
-		enemy.TakeDamage(_lastAimHitPoint.point, 10);
+		if (hit.Enemy != null)
+		{
+			HitBox.AreaType hitArea = (hit.HitBox != null) ? hit.HitBox.Area : HitBox.AreaType.Unknown;
+			hit.Enemy.TakeDamage(hit.Point, hitArea , 1);
+		}
 	}
 
 	private void UpdatePlayerRotationMode(bool isAiming)
@@ -124,22 +104,19 @@ public class PlayerWeapon : MonoBehaviour
 
 	public void UpdateAimHitPoint(OrbitalCamera orbital)
 	{
-		bool haveImpact = orbital.PerformRaycast(out RaycastHit hit);
+		bool haveImpact = orbital.PerformRaycast(out RaycastHit hit, _shootMask);
 
 		// Update position from hit (even if there is not hit, it will be the farest position)
 		aimHitPoint.position = hit.point;
 
 		// Then we update AimRacycastHit
-		if (_lastAimHitPoint == null)
+		if (_lastShootRaycastHit == null)
 		{
-			_lastAimHitPoint = new AimRacycastHit(hit.point, hit.normal, haveImpact, hit.transform);
+			_lastShootRaycastHit = new ShootRaycastHit(hit, haveImpact, entityMask, wallMask);
 		}
 		else
 		{
-			_lastAimHitPoint.point = hit.point;
-			_lastAimHitPoint.normal = hit.normal;
-			_lastAimHitPoint.haveImpact = haveImpact;
-			_lastAimHitPoint.transform = hit.transform;
+			_lastShootRaycastHit.UpdateValues(hit, haveImpact, entityMask, wallMask);
 		}
 	}
 
