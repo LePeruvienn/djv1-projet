@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Weapon", menuName = "GameData/Weapon")]
+[CreateAssetMenu(fileName = "Weapon", menuName = "Game/Weapon")]
 public class WeaponData : ScriptableObject
 {
 	[SerializeField] private string label = "Unkown Weapon";

@@ -13,8 +13,13 @@ public class CharacterNavigation : MonoBehaviour
 
 	// getters
 	public Vector3 Velocity => _navMeshAgent.velocity;
-	public float MoveSpeed => _navMeshAgent.speed;
-	public float RotationSpeed => _navMeshAgent.angularSpeed;
+
+	// getter & setter
+	public float Speed
+	{
+		get { return _navMeshAgent.speed; }
+		set { _navMeshAgent.speed = value; }
+	}
 
 	private void Awake()
 	{
@@ -41,7 +46,7 @@ public class CharacterNavigation : MonoBehaviour
 		float rightness   = Vector3.Dot(motion, right);
 
 		_characterAnimator.SetMoveAxis(rightness, forwardness);
-		_characterAnimator.SetMoveSpeed(Velocity.magnitude / MoveSpeed);
+		_characterAnimator.SetMoveSpeed(Velocity.magnitude / Speed);
 	}
 
 	public void SetDestination(Vector3 destination)
