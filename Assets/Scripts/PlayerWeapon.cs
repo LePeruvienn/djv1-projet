@@ -9,6 +9,7 @@ public class PlayerWeapon : MonoBehaviour
 	[Header("Raycast")]
 	[SerializeField] private LayerMask entityMask;
 	[SerializeField] private LayerMask wallMask;
+	[SerializeField, Min(0f)] private float minAimTargetDistance = 3f;
 
 	// internals
 	private WeaponController _weapon = null;
@@ -16,8 +17,6 @@ public class PlayerWeapon : MonoBehaviour
 
 	private bool _isAiming = false;
 	private bool _isShooting = false;
-
-	private ShootRaycastHit _lastShootRaycastHit = null;
 
 	// components
 	private CharacterAnimator _playerAnimator = null;
@@ -55,11 +54,7 @@ public class PlayerWeapon : MonoBehaviour
 		if (HaveWeapon == false)
 			return;
 
-		ShootRaycastHit hit = _lastShootRaycastHit;
-
-		bool success = _weapon.FireAt(hit.Point,
-		                              hit.Normal,
-		                              hit.Impact);
+		bool success = _weapon.Fire(entityMask + wallMask);
 
 		// If we  could not fire a bullet, we do not continue
 		if (success == false)
@@ -67,12 +62,6 @@ public class PlayerWeapon : MonoBehaviour
 
 		// play shoot animation
 		_playerAnimator.PistolShoot();
-
-		if (hit.Enemy != null)
-		{
-			HitBox.AreaType hitArea = (hit.HitBox != null) ? hit.HitBox.Area : HitBox.AreaType.Unknown;
-			hit.Enemy.TakeDamage(hit.Point, hitArea , 1);
-		}
 	}
 
 	private void UpdatePlayerRotationMode(bool isAiming)
@@ -104,20 +93,13 @@ public class PlayerWeapon : MonoBehaviour
 
 	public void UpdateAimHitPoint(OrbitalCamera orbital)
 	{
-		bool haveImpact = orbital.PerformRaycast(out RaycastHit hit, _shootMask);
+		bool haveImpact = orbital.PerformRaycast(out RaycastHit hit, _shootMask,
+		                                         minDistance: minAimTargetDistance);
+
+		Debug.Log($"Hit Distance : {hit.distance}");
 
 		// Update position from hit (even if there is not hit, it will be the farest position)
 		aimHitPoint.position = hit.point;
-
-		// Then we update AimRacycastHit
-		if (_lastShootRaycastHit == null)
-		{
-			_lastShootRaycastHit = new ShootRaycastHit(hit, haveImpact, entityMask, wallMask);
-		}
-		else
-		{
-			_lastShootRaycastHit.UpdateValues(hit, haveImpact, entityMask, wallMask);
-		}
 	}
 
 	public void UpdateShooting(bool value)

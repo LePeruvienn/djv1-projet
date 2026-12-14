@@ -155,19 +155,23 @@ public class OrbitalCamera : MonoBehaviour
 		return Vector3.ClampMagnitude(dir, 1f);
 	}
 
-	public bool PerformRaycast(out RaycastHit hit, LayerMask mask, float maxDistance = 100f)
+	public bool PerformRaycast(out RaycastHit hit, LayerMask mask, float maxDistance = 100f,
+	                                                               float minDistance = 0f)
 	{
 		Vector3 position = orbital.transform.position;
 		Vector3 forward = orbital.transform.forward;
 
-		if(Physics.Raycast(position, forward, out hit, maxDistance, mask))
-		{
-			Debug.DrawRay(position, forward * maxDistance, Color.yellow);
-			return true;
-		}
+		bool hitted = Physics.Raycast(position, forward, out hit, maxDistance, mask);
 
-		hit.point = position + (forward * maxDistance);
+		// if not hit -> max distance, if hit -> min distance if needed.
+		float distance = hitted ? Mathf.Max(hit.distance, minDistance) : maxDistance;
 
-		return false;
+		Vector3 aimPoint = position + forward * distance;
+
+		Debug.DrawRay(position, forward * distance, Color.yellow);
+
+		hit.point = aimPoint;
+
+		return hitted;
 	}
 }

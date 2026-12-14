@@ -1,8 +1,6 @@
 using UnityEngine;
 using System.Collections;
 
-using ImpactType = ShootRaycastHit.ImpactType;
-
 public class WeaponController
 {
 	private WeaponData   _data = null;
@@ -46,28 +44,68 @@ public class WeaponController
 		}
 	}
 
-	public bool FireAt(Vector3 hitPoint, Vector3 hitNormal, ImpactType impact)
+	private bool TryApplyDamage(RaycastHit hit, out bool isDead)
 	{
-		bool sucess = _model.Fire(out Vector3 offset);
+		isDead = false;
 
-		// Debug.Log($"Shoot : {sucess} : {_model.BulletAmount} : {_model.Status}");
-
-		if (sucess == false)
+		if (hit.collider == null)
 			return false;
 
+		HitBox hitbox = hit.collider.GetComponent<HitBox>();
+
+		Debug.Log($"hitBox: {hitbox}");
+
+		if (hitbox == null)
+			return false;
+
+		if (hitbox.Parent == null)
+		{
+			Debug.LogError($"{hitbox} HitBox does not have parent!!");
+			return false;
+		}
+
+		ILivingEntity entity = hitbox.Parent.GetComponent<ILivingEntity>();
+		
+		Debug.Log($"Entity: {entity}");
+
+		isDead = entity.TakeDamage(_model.Data.Damage, hit.point, hitbox.Area);
+		
+		return true;
+	}
+
+	private void PlayShootEffects(Vector3 point, Vector3 normal, Vector3 shootOffset, bool playImpact)
+	{
 		// Instantiate on shoot particule effect
 		ParticleSystem shootParticules = Object.Instantiate(_data.ShootParticules, Vector3.zero, Quaternion.identity, _view.BulletOrigin);
 		shootParticules.transform.localPosition = Vector3.zero;
 		shootParticules.transform.localRotation = Quaternion.identity;
 		
-		Vector3 direction = (_view.BulletOrigin.position - hitPoint).normalized;
-		direction += offset; // It's the offset cause by the weapon precision
+		Vector3 direction = (_view.BulletOrigin.position - point).normalized;
+		direction += shootOffset; // It's the offset cause by the weapon precision
 
 		// Make trail coroutine
 		TrailRenderer bulletTrail = Object.Instantiate(_data.BulletTrail, _view.BulletOrigin.position, _view.BulletOrigin.rotation);
 
 		// Run coroutine inside Weapon view
-		_view.StartCoroutine(StartTrailing(bulletTrail, hitPoint, hitNormal, impact));
+		_view.StartCoroutine(StartTrailing(bulletTrail, point, normal, playImpact));
+	}
+
+	public bool Fire(LayerMask hitmask)
+	{
+		bool sucess = _model.Fire(out Vector3 shootOffset);
+
+		// if model does not les us fire a bullet we stop.
+		if (sucess == false)
+			return false;
+
+		// If we can we make raycast
+		bool hitted = _view.PerformRaycast(out RaycastHit hit, hitmask);
+
+		bool damageApplied = TryApplyDamage(hit, out bool isDead);
+
+		bool playImpact = !damageApplied && hitted;
+
+		PlayShootEffects(hit.point, hit.normal, shootOffset, playImpact);
 
 		return true;
 	}
@@ -77,7 +115,7 @@ public class WeaponController
 		return _model.StartReload(bulletAmount);
 	}
 
-	private IEnumerator StartTrailing(TrailRenderer trail, Vector3 point, Vector3 normal, ImpactType impact)
+	private IEnumerator StartTrailing(TrailRenderer trail, Vector3 point, Vector3 normal, bool playImpact)
 	{
 		Vector3 startPosition = trail.transform.position;
 		float distance = Vector3.Distance(trail.transform.position, point);
@@ -94,7 +132,7 @@ public class WeaponController
 
 		trail.transform.position = point;
 
-		if (impact == ImpactType.Wall)
+		if (playImpact)
 		{
 			Object.Instantiate(_data.ImpactParticules, point, Quaternion.LookRotation(normal));
 		}

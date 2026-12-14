@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Killer
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   health: 5
-  speed: 2
+  speed: 0

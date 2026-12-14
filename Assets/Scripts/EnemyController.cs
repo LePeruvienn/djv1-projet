@@ -4,7 +4,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(CharacterNavigation))]
 [RequireComponent(typeof(CharacterAnimator))]
 [RequireComponent(typeof(RagdollController))]
-public class EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour, ILivingEntity
 {
 	[SerializeField] private Transform target;
 
@@ -80,11 +80,11 @@ public class EnemyController : MonoBehaviour
 		}
 	}
 
-	public void TakeDamage(Vector3 hitPoint, HitBox.AreaType area, int damage)
+	public bool TakeDamage(int damage, Vector3 hitPoint = default(Vector3), HitBox.AreaType hitArea = HitBox.AreaType.Unknown)
 	{
 		Instantiate(bloodSplash, hitPoint, Quaternion.identity);
 
-		PlayHitAnimation(area);
+		PlayHitAnimation(hitArea);
 		
 		_model.TakeDamage(damage);
 
@@ -96,5 +96,7 @@ public class EnemyController : MonoBehaviour
 			_ragdollController.Enabled = true;
 			_characterNavigation.Enabled = false;
 		}
+
+		return _model.IsDead;
 	}
 }
