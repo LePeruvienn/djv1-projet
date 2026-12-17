@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2099799258460438443}
-  - component: {fileID: 3654103971148918539}
+  - component: {fileID: 5542073249028022275}
   - component: {fileID: 5468359425537829941}
   - component: {fileID: 1415015733178414494}
   - component: {fileID: 6334748398795152628}
@@ -37,7 +37,7 @@ Transform:
   - {fileID: 5317017475676638306}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3654103971148918539
+--- !u!114 &5542073249028022275
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -46,11 +46,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8316799854198514857}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb979f4f439de0aa5b7580bdfb723b17, type: 3}
+  m_Script: {fileID: 11500000, guid: b9311c29ee0c6304387bd5754f887f7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillerController
   target: {fileID: 0}
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: bfd47f690c2854c1f86d295c307d3817, type: 2}
   bloodSplash: {fileID: 5876733688098759488, guid: 550507605848fa701832896e8680a2f9, type: 3}
 --- !u!114 &5468359425537829941
 MonoBehaviour:
@@ -179,9 +179,13 @@ PrefabInstance:
       value: Character_Killer_07
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 7a9d7b1ed81d0bd1fb05ccffed197e3b, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 993e77adc6c6f25919b9a1e2aabfd745, type: 2}
+      objectReference: {fileID: 9100000, guid: e33ff79c10aca5a1f93063ed83f92804, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

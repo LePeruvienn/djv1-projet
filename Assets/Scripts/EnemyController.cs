@@ -6,21 +6,21 @@ using UnityEngine.AI;
 [RequireComponent(typeof(RagdollController))]
 public class EnemyController : MonoBehaviour, ILivingEntity
 {
-	[SerializeField] private Transform target;
+	[SerializeField] protected Transform target;
 
 	[Header("Statistics")]
-	[SerializeField] private EnemyData data;
+	[SerializeField] protected EnemyData data;
 
 	[Header("VFX")]
-	[SerializeField] private ParticleSystem bloodSplash = null;
+	[SerializeField] protected ParticleSystem bloodSplash = null;
 
 	// internals
-	private EnemyModel _model = null;
+	protected EnemyModel _model = null;
 
 	// components
-	private CharacterNavigation _characterNavigation = null;
-	private CharacterAnimator _characterAnimator = null;
-	private RagdollController _ragdollController = null;
+	protected CharacterNavigation _characterNavigation = null;
+	protected CharacterAnimator _characterAnimator = null;
+	protected RagdollController _ragdollController = null;
 
 	private void Awake()
 	{
@@ -36,14 +36,17 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 		{
 			Debug.LogError("EnemyController data is null!!");
 		}
-	}
 
-	private void Start()
-	{
 		_characterNavigation.Speed = data.Speed;
 	}
 
-	private void Update()
+	// TODO: Maybe remove from class ?
+	protected virtual void Update()
+	{
+		UpdateDestination();
+	}
+
+	protected void UpdateDestination()
 	{
 		if(target != null && _model.IsDead == false)
 		{
@@ -51,7 +54,7 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 		}
 	}
 
-	private void PlayHitAnimation(HitBox.AreaType area)
+	protected void PlayHitAnimation(HitBox.AreaType area)
 	{
 		switch(area)
 		{
