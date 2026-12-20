@@ -126,6 +126,7 @@ MonoBehaviour:
   target: {fileID: 0}
   data: {fileID: 11400000, guid: 339bfb60266860073b3152dff36f5807, type: 2}
   bloodSplash: {fileID: 5876733688098759488, guid: 550507605848fa701832896e8680a2f9, type: 3}
+  attackManager: {fileID: 1229352013022218111}
 --- !u!1001 &778109440821180276
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -190,6 +191,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6082b758e0a22b212bb59a0c0cc21d9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1229352013022218111}
     - targetCorrespondingSourceObject: {fileID: 1082271958561512970, guid: 6082b758e0a22b212bb59a0c0cc21d9a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2258909594551568719}
@@ -387,6 +391,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitBox
   area: 5
   parent: {fileID: 3529232179495292980}
+--- !u!1 &436022022217861669 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6082b758e0a22b212bb59a0c0cc21d9a, type: 3}
+  m_PrefabInstance: {fileID: 778109440821180276}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1229352013022218111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436022022217861669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb698dfb74abe6459269046a44074ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAttackManager
 --- !u!1 &635926817833710898 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9070493210130169274, guid: 6082b758e0a22b212bb59a0c0cc21d9a, type: 3}

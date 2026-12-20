@@ -24,6 +24,9 @@ public class CharacterAnimator : MonoBehaviour
 	private static readonly int _isStabbingHash = Animator.StringToHash("IsStabbing");
 	// private static readonly int _stabSpeedHash = Animator.StringToHash("StabSpeed");
 
+	private static readonly int _biteHash = Animator.StringToHash("Bite");
+	private static readonly int _scratchHash = Animator.StringToHash("Scratch");
+
 	[Header("Animations")]
 	[SerializeField] private Animator animator = null;
 	[SerializeField] private float damping = 1f;
@@ -146,4 +149,14 @@ public class CharacterAnimator : MonoBehaviour
 	// {
 	// 	animator.SetFloat(_stabSpeedHash, value);
 	// }
+
+	public void TriggerBite()
+	{
+		animator.SetTrigger(_biteHash);
+	}
+
+	public void TriggerScratch()
+	{
+		animator.SetTrigger(_scratchHash);
+	}
 }

@@ -33,6 +33,12 @@ public class CharacterNavigation : MonoBehaviour
 		set { _navMeshAgent.enabled = value; }
 	}
 
+	public bool IsStopped
+	{
+		get { return _navMeshAgent.isStopped; }
+		set { _navMeshAgent.isStopped = value; }
+	}
+
 	private void Awake()
 	{
 		_navMeshAgent = GetComponent<NavMeshAgent>();
