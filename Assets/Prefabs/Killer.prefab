@@ -126,6 +126,87 @@ MonoBehaviour:
   - {fileID: 2955548658305738989}
   - {fileID: 5502356682239650255}
   - {fileID: 3869826036667454582}
+--- !u!1001 &1653812097614475340
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6338467441140995137}
+    m_Modifications:
+    - target: {fileID: 1795362098778558513, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 5542073249028022275}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0015
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0276
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0213
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 7765197614127576037, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_Name
+      value: Knife
+      objectReference: {fileID: 0}
+    - target: {fileID: 8739606771536345002, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+--- !u!114 &1016103801635512445 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1795362098778558513, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+  m_PrefabInstance: {fileID: 1653812097614475340}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23cc95fa54bbea290b2a3780bf7112d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knife
+--- !u!4 &5403583586914890361 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6633494335243190837, guid: 78f58068c46f1dc7f94ed31c29b700c6, type: 3}
+  m_PrefabInstance: {fileID: 1653812097614475340}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5639472398093609865
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -188,8 +269,14 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: e33ff79c10aca5a1f93063ed83f92804, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1852576806548013000, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5403583586914890361}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8180041595821931059}
     - targetCorrespondingSourceObject: {fileID: 1082271958561512970, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8211429522053971967}
@@ -340,7 +427,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -455,7 +542,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -575,7 +662,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -688,7 +775,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -803,7 +890,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -918,7 +1005,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -965,6 +1052,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitBox
   area: 5
   parent: {fileID: 8316799854198514857}
+--- !u!1 &4792401293042800344 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
+  m_PrefabInstance: {fileID: 5639472398093609865}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8180041595821931059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4792401293042800344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4f7cc8d04d598cc2b7c15681cd4e1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KillerAttackManager
+  knife: {fileID: 1016103801635512445}
 --- !u!4 &5317017475676638306 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
@@ -990,7 +1095,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -1085,6 +1190,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitBox
   area: 3
   parent: {fileID: 8316799854198514857}
+--- !u!4 &6338467441140995137 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
+  m_PrefabInstance: {fileID: 5639472398093609865}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6627611634287085362 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7657966619581158213, guid: 7bed880242e9f8d0fb1408e7ce475b75, type: 3}
@@ -1105,7 +1215,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1218,7 +1328,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -1333,7 +1443,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -1448,7 +1558,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

@@ -21,7 +21,13 @@ public class CharacterNavigation : MonoBehaviour
 		set { _navMeshAgent.speed = value; }
 	}
 
-	public bool Enabled
+	public float AngularSpeed
+	{
+		get { return _navMeshAgent.angularSpeed; }
+		set { _navMeshAgent.angularSpeed = value; }
+	}
+
+	public bool AgentEnabled
 	{
 		get { return _navMeshAgent.enabled; }
 		set { _navMeshAgent.enabled = value; }
@@ -38,7 +44,7 @@ public class CharacterNavigation : MonoBehaviour
 
 	private void Update()
 	{
-		if (Enabled)
+		if (AgentEnabled)
 		{
 			HandleAnimator();
 		}

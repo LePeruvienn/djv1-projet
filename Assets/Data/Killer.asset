@@ -13,4 +13,8 @@ MonoBehaviour:
   m_Name: Killer
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   health: 5
-  speed: 2
+  moveSpeed: 2.5
+  rotateSpeed: 120
+  attackDamage: 1
+  attackDistance: 1
+  attackCooldown: 0.5

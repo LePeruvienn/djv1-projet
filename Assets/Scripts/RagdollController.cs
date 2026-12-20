@@ -25,15 +25,19 @@ public class RagdollController : MonoBehaviour
 		// disabled -> all kinematic
 		// enabled -> all not kinematic
 		bool isKinematic = !value;
+		bool isTrigger = !value;
 
 		foreach(GameObject joint in joints)
 		{
-			Rigidbody rb = joint.GetComponent<Rigidbody>();
+			if (joint.TryGetComponent<Rigidbody>(out Rigidbody rb))
+			{
+				rb.isKinematic = isKinematic;
+			}
 
-			if (rb == null)
-				continue;
-
-			rb.isKinematic = isKinematic;
+			if (joint.TryGetComponent<Collider>(out Collider collider))
+			{
+				collider.isTrigger = isTrigger;
+			}
 		}
 
 		_enabled = value;

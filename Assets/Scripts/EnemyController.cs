@@ -6,23 +6,28 @@ using UnityEngine.AI;
 [RequireComponent(typeof(RagdollController))]
 public class EnemyController : MonoBehaviour, ILivingEntity
 {
-	[SerializeField] protected Transform target;
+	[SerializeField] private Transform target;
 
 	[Header("Statistics")]
-	[SerializeField] protected EnemyData data;
+	[SerializeField] private EnemyData data;
 
 	[Header("VFX")]
-	[SerializeField] protected ParticleSystem bloodSplash = null;
+	[SerializeField] private ParticleSystem bloodSplash = null;
 
 	// internals
-	protected EnemyModel _model = null;
+	private EnemyModel _model = null;
 
 	// components
 	protected CharacterNavigation _characterNavigation = null;
 	protected CharacterAnimator _characterAnimator = null;
 	protected RagdollController _ragdollController = null;
 
-	private void Awake()
+	// getters
+	public Transform Target => target;
+	public EnemyModel Model => _model;
+
+	// maybe remove from class ?
+	protected virtual void Awake()
 	{
 		_characterNavigation = GetComponent<CharacterNavigation>();
 		_characterAnimator = GetComponent<CharacterAnimator>();
@@ -37,12 +42,18 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 			Debug.LogError("EnemyController data is null!!");
 		}
 
-		_characterNavigation.Speed = data.Speed;
+		_characterNavigation.Speed = data.MoveSpeed;
+		_characterNavigation.AngularSpeed = data.RotateSpeed;
 	}
 
-	// TODO: Maybe remove from class ?
+	// Maybe remove from class ?
 	protected virtual void Update()
 	{
+		if (Model.IsDead)
+		{
+			return;
+		}
+
 		UpdateDestination();
 	}
 
@@ -97,7 +108,7 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 		{
 			_characterAnimator.Enabled = false;
 			_ragdollController.Enabled = true;
-			_characterNavigation.Enabled = false;
+			_characterNavigation.AgentEnabled = false;
 		}
 
 		return _model.IsDead;

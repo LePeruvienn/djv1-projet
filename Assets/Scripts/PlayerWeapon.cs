@@ -96,7 +96,7 @@ public class PlayerWeapon : MonoBehaviour
 		bool haveImpact = orbital.PerformRaycast(out RaycastHit hit, _shootMask,
 		                                         minDistance: minAimTargetDistance);
 
-		Debug.Log($"Hit Distance : {hit.distance}");
+		// Debug.Log($"Hit Distance : {hit.distance}");
 
 		// Update position from hit (even if there is not hit, it will be the farest position)
 		aimHitPoint.position = hit.point;

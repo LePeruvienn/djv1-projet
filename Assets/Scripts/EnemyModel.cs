@@ -7,6 +7,8 @@ public class EnemyModel
 
 	private EnemyData _data;
 
+	public EnemyData Data => _data;
+
 	public int Health => _health;
 	public float Speed => _speed;
 	public bool IsDead => _health <= 0;
@@ -14,7 +16,7 @@ public class EnemyModel
 	private void SetValuesFromData(EnemyData data)
 	{
 		_health = data.Health;
-		_speed = data.Speed;
+		_speed = data.MoveSpeed;
 		
 		_data = data;
 	}

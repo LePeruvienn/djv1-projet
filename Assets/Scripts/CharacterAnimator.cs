@@ -20,6 +20,10 @@ public class CharacterAnimator : MonoBehaviour
 	private static readonly int _hitShoudlerL = Animator.StringToHash("HitShoulderL");
 	private static readonly int _hitShoudlerR = Animator.StringToHash("HitShoulderR");
 
+	private static readonly int _haveKnifeHash = Animator.StringToHash("HaveKnife");
+	private static readonly int _isStabbingHash = Animator.StringToHash("IsStabbing");
+	// private static readonly int _stabSpeedHash = Animator.StringToHash("StabSpeed");
+
 	[Header("Animations")]
 	[SerializeField] private Animator animator = null;
 	[SerializeField] private float damping = 1f;
@@ -127,4 +131,19 @@ public class CharacterAnimator : MonoBehaviour
 	{
 		animator.SetTrigger(_hitShoudlerR);
 	}
+
+	public void SetHaveKnife(bool value)
+	{
+		animator.SetBool(_haveKnifeHash, value);
+	}
+
+	public void SetIsStabbing(bool value)
+	{
+		animator.SetBool(_isStabbingHash, value);
+	}
+
+	// public void SetStabSpeed(float value)
+	// {
+	// 	animator.SetFloat(_stabSpeedHash, value);
+	// }
 }

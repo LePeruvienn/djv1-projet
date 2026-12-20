@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6633494335243190837}
+  - component: {fileID: 8739606771536345002}
+  - component: {fileID: 1795362098778558513}
   m_Layer: 0
   m_Name: Knife
   m_TagString: Untagged
@@ -32,6 +34,40 @@ Transform:
   - {fileID: 5706880550859289120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8739606771536345002
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7765197614127576037}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.26059532, y: 0.028212005, z: 0.08660436}
+  m_Center: {x: 0.19702673, y: 0.0129131945, z: -0.0013633966}
+--- !u!114 &1795362098778558513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7765197614127576037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23cc95fa54bbea290b2a3780bf7112d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knife
+  parent: {fileID: 0}
 --- !u!1001 &5240027100574963147
 PrefabInstance:
   m_ObjectHideFlags: 0
