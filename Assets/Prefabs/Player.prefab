@@ -257,6 +257,7 @@ MonoBehaviour:
   orbitalCamera: {fileID: 0}
   cameraTarget: {fileID: 4596634028173663259}
   startWeapon: {fileID: 11400000, guid: ae212f59a0f2486f99cbbb204ad546c4, type: 2}
+  bloodSplash: {fileID: 5876733688098759488, guid: 550507605848fa701832896e8680a2f9, type: 3}
 --- !u!114 &2926458317144392492
 MonoBehaviour:
   m_ObjectHideFlags: 0

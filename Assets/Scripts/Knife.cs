@@ -9,6 +9,8 @@ public class Knife : MonoBehaviour
 
 	public Collider Collider => _collider;
 
+	public int Damage => parent.Model.Data.AttackDamage;
+
 	private void Awake()
 	{
 		_collider = GetComponent<Collider>();
@@ -18,7 +20,7 @@ public class Knife : MonoBehaviour
 	{
 		if (other.TryGetComponent<PlayerController>(out PlayerController player))
 		{
-			Debug.Log($"Apply damage to player : {parent.Model.Data.AttackDamage}");
+			player.TakeDamage(Damage, _collider.bounds.center);
 		}
 	}
 }

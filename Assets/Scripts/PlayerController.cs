@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
 	[Header("Start Weapon")]
 	[SerializeField] private WeaponData startWeapon = null;
 
+	[Header("VFX")]
+	[SerializeField] private ParticleSystem bloodSplash = null;
+
 	// Input System
 	private PlayerInputs _inputs = null;
 	private InputAction _jumpAction = null;
@@ -111,5 +114,12 @@ public class PlayerController : MonoBehaviour
 
 		orbitalCamera.Zoom(zoom);
 		orbitalCamera.Rotate(look.x, look.y);
+	}
+
+	public void TakeDamage(int damage, Vector3 hitpoint)
+	{
+		Debug.Log($"Player take {damage} damages ! ");
+
+		Instantiate(bloodSplash, hitpoint, Quaternion.identity);
 	}
 }
