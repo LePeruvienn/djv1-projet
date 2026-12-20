@@ -17,6 +17,8 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 	// internals
 	private EnemyModel _model = null;
 
+	private float _sqrAttackDistance = 0f; // setted at start
+
 	// components
 	protected CharacterNavigation _characterNavigation = null;
 	protected CharacterAnimator _characterAnimator = null;
@@ -25,6 +27,16 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 	// getters
 	public Transform Target => target;
 	public EnemyModel Model => _model;
+
+	// specials getters & setters
+	protected bool IsInAttackRange
+	{
+		get
+		{
+			float sqrTargetDistance = Vector3.SqrMagnitude(transform.position - Target.position);
+			return sqrTargetDistance <= _sqrAttackDistance;
+		}
+	}
 
 	// maybe remove from class ?
 	protected virtual void Awake()
@@ -41,20 +53,14 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 		{
 			Debug.LogError("EnemyController data is null!!");
 		}
-
-		_characterNavigation.Speed = data.MoveSpeed;
-		_characterNavigation.AngularSpeed = data.RotateSpeed;
 	}
 
-	// Maybe remove from class ?
-	protected virtual void Update()
+	protected virtual void Start()
 	{
-		if (Model.IsDead)
-		{
-			return;
-		}
+		_characterNavigation.Speed = data.MoveSpeed;
+		_characterNavigation.AngularSpeed = data.RotateSpeed;
 
-		UpdateDestination();
+		_sqrAttackDistance = Model.Data.AttackDistance * Model.Data.AttackDistance;
 	}
 
 	protected void UpdateDestination()
@@ -92,6 +98,17 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 			default:
 				break;
 		}
+	}
+
+	protected void RotateTowardsTarget()
+	{
+		Vector3 targetDir = (Target.position - transform.position).normalized;
+		targetDir.y = 0;
+
+		Quaternion targetRotation = Quaternion.LookRotation(targetDir, transform.up);
+
+		transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation,
+		                                              Model.Data.RotateSpeed * Time.deltaTime);
 	}
 
 	public bool TakeDamage(int damage, Vector3 hitPoint = default(Vector3), HitBox.AreaType hitArea = HitBox.AreaType.Unknown)

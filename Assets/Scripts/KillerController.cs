@@ -2,20 +2,9 @@ using UnityEngine;
 
 public class KillerController : EnemyController
 {
-	private float _sqrAttackDistance = 0f; // setted at start
-
-	private bool IsInAttackRange
+	protected override void Start()
 	{
-		get
-		{
-			float sqrTargetDistance = Vector3.SqrMagnitude(transform.position - Target.position);
-			return sqrTargetDistance <= _sqrAttackDistance;
-		}
-	}
-
-	protected void Start()
-	{
-		_sqrAttackDistance = Model.Data.AttackDistance * Model.Data.AttackDistance;
+		base.Start();
 
 		// a killer has always a knife :)
 		_characterAnimator.SetHaveKnife(true);
@@ -23,7 +12,7 @@ public class KillerController : EnemyController
 		_characterAnimator.SetIsStabbing(false);
 	}
 
-	protected override void Update()
+	private void Update()
 	{
 		if (Model.IsDead)
 			return;
@@ -39,16 +28,5 @@ public class KillerController : EnemyController
 		{
 			_characterAnimator.SetIsStabbing(false);
 		}
-	}
-
-	private void RotateTowardsTarget()
-	{
-		Vector3 targetDir = (Target.position - transform.position).normalized;
-		targetDir.y = 0;
-
-		Quaternion targetRotation = Quaternion.LookRotation(targetDir, transform.up);
-
-		transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation,
-		                                              Model.Data.RotateSpeed * Time.deltaTime);
 	}
 }
