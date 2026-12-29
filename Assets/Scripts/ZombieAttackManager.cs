@@ -9,6 +9,10 @@ public class ZombieAttackManager : MonoBehaviour
 		Biting
 	}
 
+	[Header("Hurt Boxes")]
+	[SerializeField] private EnemyHurtBox biteCollider;
+	[SerializeField] private EnemyHurtBox scratchCollider;
+
 	private AttackState _state = AttackState.None;
 
 	public AttackState State => _state;

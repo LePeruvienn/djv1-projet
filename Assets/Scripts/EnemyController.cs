@@ -102,6 +102,9 @@ public class EnemyController : MonoBehaviour, ILivingEntity
 
 	protected void RotateTowardsTarget()
 	{
+		if (Target == null)
+			return;
+
 		Vector3 targetDir = (Target.position - transform.position).normalized;
 		targetDir.y = 0;
 

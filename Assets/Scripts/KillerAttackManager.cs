@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class KillerAttackManager : MonoBehaviour
 {
-	[SerializeField] private Knife knife = null;
+	[SerializeField] private EnemyHurtBox knife = null;
 
 	public void EnableKnifeCollision()
 	{

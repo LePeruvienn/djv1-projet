@@ -1,9 +1,9 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
-public class Knife : MonoBehaviour
+public class EnemyHurtBox : MonoBehaviour
 {
-	[SerializeField] private KillerController parent = null;
+	[SerializeField] private EnemyController parent = null;
 
 	private Collider _collider = null;
 
@@ -14,6 +14,8 @@ public class Knife : MonoBehaviour
 	private void Awake()
 	{
 		_collider = GetComponent<Collider>();
+
+		_collider.isTrigger = true; // we force it to trigger
 	}
 
 	private void OnTriggerEnter(Collider other)
