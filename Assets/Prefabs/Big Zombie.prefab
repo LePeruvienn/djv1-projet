@@ -66,6 +66,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23cc95fa54bbea290b2a3780bf7112d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHurtBox
+  state: 1
   parent: {fileID: 3532326785695252320}
 --- !u!1 &1133779654951465446
 GameObject:
@@ -133,6 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23cc95fa54bbea290b2a3780bf7112d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHurtBox
+  state: 1
   parent: {fileID: 3532326785695252320}
 --- !u!1 &3529232179495292980
 GameObject:
@@ -261,6 +263,8 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 339bfb60266860073b3152dff36f5807, type: 2}
   bloodSplash: {fileID: 5876733688098759488, guid: 550507605848fa701832896e8680a2f9, type: 3}
   lookAngle: 20
+  attackMode: 1
+  scratchChance: 0.5
   attackManager: {fileID: 1229352013022218111}
 --- !u!1001 &778109440821180276
 PrefabInstance:
@@ -322,6 +326,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 29bca68a91bef0ff3a96dac7d78bed5c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 6082b758e0a22b212bb59a0c0cc21d9a, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

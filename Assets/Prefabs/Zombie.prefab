@@ -195,6 +195,8 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: c501a96d8e52069d99806dbbc14294c6, type: 2}
   bloodSplash: {fileID: 5876733688098759488, guid: 550507605848fa701832896e8680a2f9, type: 3}
   lookAngle: 20
+  attackMode: 1
+  scratchChance: 0.5
   attackManager: {fileID: 3131256305433311807}
 --- !u!1 &4999720135410193329
 GameObject:
@@ -324,6 +326,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 1e1f03f185168d0aea8cf025c3ace207, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 76d941cb295b1d520bf6534fa1a7cb0b, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

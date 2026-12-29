@@ -824,6 +824,10 @@ PrefabInstance:
       propertyPath: m_WarningMessage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7adda0ae93b23ad1bad768018187d70e, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6795554456672318905, guid: 7adda0ae93b23ad1bad768018187d70e, type: 3}
       propertyPath: m_Layer
       value: 6

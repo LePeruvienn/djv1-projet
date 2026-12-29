@@ -1029,6 +1029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie
       objectReference: {fileID: 0}
+    - target: {fileID: 3532326785695252320, guid: 9304aa531f740df79a315af7c6374712, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1301897814}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1440,7 +1444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8316799854198514857, guid: 860607b9c47fc7febb6a1faa8b6405c0, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1607,6 +1611,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Big Zombie
       objectReference: {fileID: 0}
+    - target: {fileID: 3532326785695252320, guid: 87c8437ec281eddb392b0d0b5c9cd886, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1301897814}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
