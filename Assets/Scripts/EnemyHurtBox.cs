@@ -3,13 +3,31 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class EnemyHurtBox : MonoBehaviour
 {
+	// Debug
+	private enum Status { Enabled, Disabled }
+
+	[Header("Debug")]
+	[SerializeField] private Status state = Status.Disabled;
+
+	[Header("References")]
 	[SerializeField] private EnemyController parent = null;
 
 	private Collider _collider = null;
 
-	public Collider Collider => _collider;
-
 	public int Damage => parent.Model.Data.AttackDamage;
+
+	public bool Enabled
+	{
+		get
+		{
+			return _collider.enabled;
+		}
+		set
+		{
+			state = (value) ? Status.Enabled : Status.Disabled;
+			_collider.enabled = value;
+		}
+	}
 
 	private void Awake()
 	{

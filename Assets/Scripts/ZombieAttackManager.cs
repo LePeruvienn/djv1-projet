@@ -17,6 +17,12 @@ public class ZombieAttackManager : MonoBehaviour
 
 	public AttackState State => _state;
 
+	private void Start()
+	{
+		biteCollider.Enabled = false;
+		scratchCollider.Enabled = false;
+	}
+
 	public void BiteStart()
 	{
 		_state = AttackState.Biting;
@@ -47,5 +53,25 @@ public class ZombieAttackManager : MonoBehaviour
 		}
 
 		_state = AttackState.None;
+	}
+
+	public void BiteHurtBoxStart()
+	{
+		biteCollider.Enabled = true;
+	}
+
+	public void BiteHurtBoxEnd()
+	{
+		biteCollider.Enabled = false;
+	}
+
+	public void ScratchHurtBoxStart()
+	{
+		scratchCollider.Enabled = true;
+	}
+
+	public void ScratchHurtBoxEnd()
+	{
+		scratchCollider.Enabled = false;
 	}
 }

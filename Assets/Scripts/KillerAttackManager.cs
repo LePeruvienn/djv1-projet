@@ -6,11 +6,11 @@ public class KillerAttackManager : MonoBehaviour
 
 	public void EnableKnifeCollision()
 	{
-		knife.Collider.enabled = true;
+		knife.Enabled = true;
 	}
 
 	public void DisableKnifeCollision()
 	{
-		knife.Collider.enabled = false;
+		knife.Enabled = false;
 	}
 }

@@ -61,8 +61,6 @@ public class ZombieController : EnemyController
 
 		float angle = Vector3.Angle(targetDir, forward);
 
-		Debug.Log($"Angle: {angle}");
-
 		return angle < lookAngle;
 	}
 }
