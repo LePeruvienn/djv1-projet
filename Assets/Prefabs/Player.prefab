@@ -193,6 +193,7 @@ GameObject:
   - component: {fileID: 2926458317144392492}
   - component: {fileID: 7794812673633789413}
   - component: {fileID: 8758206265857574196}
+  - component: {fileID: 1734829335367096779}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -256,7 +257,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   orbitalCamera: {fileID: 0}
   cameraTarget: {fileID: 4596634028173663259}
-  startWeapon: {fileID: 11400000, guid: ae212f59a0f2486f99cbbb204ad546c4, type: 2}
   bloodSplash: {fileID: 5876733688098759488, guid: 550507605848fa701832896e8680a2f9, type: 3}
 --- !u!114 &2926458317144392492
 MonoBehaviour:
@@ -314,6 +314,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   minAimTargetDistance: 3
+--- !u!114 &1734829335367096779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763572241979923059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0c214103a855045a40eabee5b88247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  layer:
+    serializedVersion: 2
+    m_Bits: 256
+  distance: 2
 --- !u!1 &1780040738269391982
 GameObject:
   m_ObjectHideFlags: 0

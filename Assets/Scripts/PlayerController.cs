@@ -7,9 +7,6 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] private OrbitalCamera orbitalCamera = null;
 	[SerializeField] private Transform cameraTarget = null;
 
-	[Header("Start Weapon")]
-	[SerializeField] private WeaponData startWeapon = null;
-
 	[Header("VFX")]
 	[SerializeField] private ParticleSystem bloodSplash = null;
 
@@ -23,10 +20,12 @@ public class PlayerController : MonoBehaviour
 	private InputAction _aimAction = null;
 	private InputAction _shootAction = null;
 	private InputAction _reloadAction = null;
+	private InputAction _interactAction = null;
 
 	// components
 	private PlayerMovement _playerMovement = null;
 	private PlayerWeapon _playerWeapon = null;
+	private PlayerInteraction _playerInteraction = null;
 
 	protected void Awake()
 	{
@@ -37,6 +36,7 @@ public class PlayerController : MonoBehaviour
 
 		_playerMovement = GetComponent<PlayerMovement>();
 		_playerWeapon = GetComponent<PlayerWeapon>();
+		_playerInteraction = GetComponent<PlayerInteraction>();
 
 		if (orbitalCamera == null)
 			Debug.LogError("Orbital Camera is null");
@@ -52,13 +52,14 @@ public class PlayerController : MonoBehaviour
 		_aimAction = _inputs.Player.Aim;
 		_shootAction = _inputs.Player.Shoot;
 		_reloadAction = _inputs.Player.Reload;
+		_interactAction = _inputs.Player.Interact;
 
 		Cursor.lockState =  CursorLockMode.Locked;
 
 		orbitalCamera.SetTarget(cameraTarget);
 
-		if (startWeapon != null)
-			_playerWeapon.Equip(startWeapon);
+		// if (startWeapon != null)
+		// 	_playerWeapon.Equip(startWeapon);
 	}
 
 	protected void OnEnable()
@@ -76,10 +77,14 @@ public class PlayerController : MonoBehaviour
 		HandleOrbitalCamera();
 		HandleMovement();
 		HandleWeapon();
+		HandleInteract();
 	}
 
 	private void HandleWeapon()
 	{
+		if(_playerWeapon.HaveWeapon == false)
+			return;
+
 		bool isAiming = _aimAction.IsPressed();
 		bool isShooting = _shootAction.IsPressed();
 		bool reloadPressed = _reloadAction.WasPressedThisFrame();
@@ -114,6 +119,18 @@ public class PlayerController : MonoBehaviour
 
 		orbitalCamera.Zoom(zoom);
 		orbitalCamera.Rotate(look.x, look.y);
+	}
+
+	private void HandleInteract()
+	{
+		bool interactPressed = _interactAction.WasPressedThisFrame();
+
+		if (interactPressed == false)
+			return;
+
+		Debug.Log("Interact Pressed !");
+
+		_playerInteraction.TryInteract();
 	}
 
 	public void TakeDamage(int damage, Vector3 hitpoint)
