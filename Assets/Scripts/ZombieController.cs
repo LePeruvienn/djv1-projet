@@ -2,8 +2,17 @@ using UnityEngine;
 
 public class ZombieController : EnemyController
 {
+	private enum AttackMode
+	{
+		Bite,
+		Scratch,
+		Both
+	}
+
 	[Header("Attack")]
 	[SerializeField, Range(0f, 180f)] private float lookAngle;
+	[SerializeField] private AttackMode attackMode = AttackMode.Scratch;
+	[SerializeField, Range(0f, 1f)] private float scratchChance = 0.5f;
 
 	[Header("References")]
 	[SerializeField] private ZombieAttackManager attackManager = null;
@@ -43,8 +52,7 @@ public class ZombieController : EnemyController
 
 		if (IsLookingTowardsTarget() == true)
 		{
-			_characterAnimator.TriggerScratch();
-			attackManager.ScratchStart();
+			PerformAttack();
 		}
 	}
 
@@ -62,5 +70,33 @@ public class ZombieController : EnemyController
 		float angle = Vector3.Angle(targetDir, forward);
 
 		return angle < lookAngle;
+	}
+
+	private void PerformAttack()
+	{
+		AttackMode mode = attackMode;
+
+		if (mode == AttackMode.Both)
+		{
+			bool doBite = Random.value > scratchChance;
+			mode = (doBite) ? AttackMode.Bite : AttackMode.Scratch;
+		}
+
+		switch (mode)
+		{
+			case AttackMode.Bite:
+				_characterAnimator.TriggerBite();
+				attackManager.BiteStart();
+				break;
+
+			case AttackMode.Scratch:
+				_characterAnimator.TriggerScratch();
+				attackManager.ScratchStart();
+				break;
+
+			default:
+				Debug.LogError("Failed to choose between attack");
+				break;
+		}
 	}
 }
