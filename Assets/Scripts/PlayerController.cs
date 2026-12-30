@@ -125,12 +125,10 @@ public class PlayerController : MonoBehaviour
 	{
 		bool interactPressed = _interactAction.WasPressedThisFrame();
 
-		if (interactPressed == false)
-			return;
-
-		Debug.Log("Interact Pressed !");
-
-		_playerInteraction.TryInteract();
+		if (interactPressed)
+		{
+			_playerInteraction.TryInteract();
+		}
 	}
 
 	public void TakeDamage(int damage, Vector3 hitpoint)
