@@ -27,6 +27,10 @@ public class PlayerController : MonoBehaviour
 	private PlayerWeapon _playerWeapon = null;
 	private PlayerInteraction _playerInteraction = null;
 
+	// getters
+	public PlayerMovement PlayerMovement => _playerMovement;
+	public PlayerWeapon PlayerWeapon => _playerWeapon;
+
 	protected void Awake()
 	{
 		_inputs = new PlayerInputs();

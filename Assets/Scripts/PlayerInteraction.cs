@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
+[RequireComponent(typeof(PlayerController))]
 public class PlayerInteraction : MonoBehaviour
 {
 	[Header("Config")]
@@ -12,6 +13,8 @@ public class PlayerInteraction : MonoBehaviour
 	[Header("References")]
 	[SerializeField] private OrbitalCamera orbital;
 
+	private PlayerController _playerController = null;
+
 	private Collider[] _hits = new Collider[16];
 	private IInteractable _closest = null;
 
@@ -21,6 +24,11 @@ public class PlayerInteraction : MonoBehaviour
 	public IInteractable Closest => _closest;
 
 	private Vector3 BoxWorldCenter => transform.position + transform.rotation * boxCenter;
+
+	private void Awake()
+	{
+		_playerController = GetComponent<PlayerController>();
+	}
 
 	private void Start()
 	{
@@ -46,9 +54,9 @@ public class PlayerInteraction : MonoBehaviour
 		if (_closest == null)
 			return;
 
- 		if(IsInteractableActive(_closest))
+		if(IsInteractableActive(_closest))
 		{
-			_closest.Interact();
+			_closest.Interact(_playerController);
 		}
 		else
 		{
