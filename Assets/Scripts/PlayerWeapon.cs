@@ -43,7 +43,9 @@ public class PlayerWeapon : MonoBehaviour
 	private void Start()
 	{
 		_playerAnimator.SetHavePistol(_isAiming);
-		_playerAnimator.SetVerticalRotation(0.5f);
+
+		// WARNING: This si not used anymore to change aim rotation (switched to IK)
+		_playerAnimator.SetVerticalRotation(0.5f); // 0.5f cuase it's the center
 
 		_shootMask = entityMask + wallMask;
 

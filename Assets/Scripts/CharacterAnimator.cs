@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using System.Collections;
+using System.Collections.Generic;
 
 public class CharacterAnimator : MonoBehaviour
 {
@@ -26,6 +28,9 @@ public class CharacterAnimator : MonoBehaviour
 
 	private static readonly int _biteHash = Animator.StringToHash("Bite");
 	private static readonly int _scratchHash = Animator.StringToHash("Scratch");
+
+	private static readonly int _pickupHash = Animator.StringToHash("Pickup");
+	private static readonly int _pickupOnFloorHash = Animator.StringToHash("PickupOnFloor");
 
 	[Header("Animations")]
 	[SerializeField] private Animator animator = null;
@@ -57,6 +62,57 @@ public class CharacterAnimator : MonoBehaviour
 			EnableIKAimConstraints(false);
 		}
 	}
+
+	// ---------------
+	// --- Helpers ---
+	// ---------------
+
+	public int FindLayer(int stateHash)
+	{
+		for (int i = 0; i < animator.layerCount; i++)
+		{
+			if (animator.HasState(i, stateHash))
+				return i;
+		}
+
+		return -1;
+	}
+
+	public bool IsInState(int stateHash, int layer)
+	{
+		AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layer);
+		return info.shortNameHash == stateHash;
+	}
+
+	public float GetStateNormalizedTime(int layer)
+	{
+		AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layer);
+		return info.normalizedTime;
+	}
+
+	// exposed for script to wait for animation
+	public IEnumerator WaitAnimation(int stateHash)
+	{
+		int layer = FindLayer(stateHash);
+
+		if (layer < 0)
+		{
+			Debug.LogError("Could not find animator layer");
+			yield break;
+		}
+
+		// Wait for animation to play
+		while (!IsInState(stateHash, layer))
+			yield return null;
+
+		// Wait for animation to finish
+		while (IsInState(stateHash, layer) && GetStateNormalizedTime(layer) < 1f)
+			yield return null;
+	}
+
+	// --------------------------
+	// --- Animator Parameter ---
+	// --------------------------
 
 	public void SetMoveSpeed(float speed)
 	{
@@ -158,5 +214,17 @@ public class CharacterAnimator : MonoBehaviour
 	public void TriggerScratch()
 	{
 		animator.SetTrigger(_scratchHash);
+	}
+
+	public void TriggerPickup()
+	{
+		animator.SetTrigger(_pickupHash);
+	}
+
+	public int TriggerPickupOnFloor()
+	{
+		animator.SetTrigger(_pickupOnFloorHash);
+
+		return _pickupOnFloorHash; // we return the animator hash
 	}
 }

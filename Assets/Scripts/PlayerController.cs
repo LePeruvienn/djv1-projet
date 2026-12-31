@@ -10,6 +10,10 @@ public class PlayerController : MonoBehaviour
 	[Header("VFX")]
 	[SerializeField] private ParticleSystem bloodSplash = null;
 
+	// internals
+	private bool _isLocked = false;
+
+
 	// Input System
 	private PlayerInputs _inputs = null;
 	private InputAction _jumpAction = null;
@@ -23,13 +27,36 @@ public class PlayerController : MonoBehaviour
 	private InputAction _interactAction = null;
 
 	// components
+	private CharacterAnimator _characterAnimator = null;
 	private PlayerMovement _playerMovement = null;
 	private PlayerWeapon _playerWeapon = null;
 	private PlayerInteraction _playerInteraction = null;
 
 	// getters
+	public CharacterAnimator CharacterAnimator => _characterAnimator;
 	public PlayerMovement PlayerMovement => _playerMovement;
 	public PlayerWeapon PlayerWeapon => _playerWeapon;
+
+	// getters & setters
+	public bool IsLocked
+	{
+		get
+		{
+			return _isLocked;
+		}
+		set
+		{
+			_isLocked = value;
+
+			// Set values to false
+			if (_isLocked)
+			{
+				_characterAnimator.SetMoveSpeed(0f);
+				_playerWeapon.UpdateAiming(false);
+				_playerWeapon.UpdateShooting(false);
+			}
+		}
+	}
 
 	protected void Awake()
 	{
@@ -38,6 +65,7 @@ public class PlayerController : MonoBehaviour
 		if (_inputs == null)
 			Debug.LogError("Failed to construct PlayerInputs instance.");
 
+		_characterAnimator = GetComponent<CharacterAnimator>();
 		_playerMovement = GetComponent<PlayerMovement>();
 		_playerWeapon = GetComponent<PlayerWeapon>();
 		_playerInteraction = GetComponent<PlayerInteraction>();
@@ -89,6 +117,12 @@ public class PlayerController : MonoBehaviour
 		if(_playerWeapon.HaveWeapon == false)
 			return;
 
+		_playerWeapon.UpdateCooldowns();
+
+		// Do not use weapon when player is locked
+		if (_isLocked)
+			return;
+
 		bool isAiming = _aimAction.IsPressed();
 		bool isShooting = _shootAction.IsPressed();
 		bool reloadPressed = _reloadAction.WasPressedThisFrame();
@@ -96,7 +130,6 @@ public class PlayerController : MonoBehaviour
 		_playerWeapon.UpdateAiming(isAiming);
 		_playerWeapon.UpdateAimHitPoint(orbitalCamera);
 		_playerWeapon.UpdateShooting(isShooting);
-		_playerWeapon.UpdateCooldowns();
 
 		if (reloadPressed)
 		{
@@ -112,6 +145,9 @@ public class PlayerController : MonoBehaviour
 
 	private void HandleMovement()
 	{
+		if (_isLocked)
+			return;
+
 		Vector2 input = _moveAction.ReadValue<Vector2>();
 		bool isSprinting = _sprintAction.IsPressed();
 
