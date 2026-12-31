@@ -25,6 +25,7 @@ public class PlayerWeapon : MonoBehaviour
 	// getters
 	public bool IsAiming => _isAiming;
 	public bool HaveWeapon => _weapon != null;
+	public int WeaponCapacity => (HaveWeapon) ? _weapon.Model.Data.Capacity : 0;
 
 	private void Awake()
 	{

@@ -100,7 +100,9 @@ public class PlayerController : MonoBehaviour
 
 		if (reloadPressed)
 		{
-			_playerWeapon.Reload(5);
+			// For know we reload the amount of capacity of current weapon
+			int weaponCapacity = _playerWeapon.WeaponCapacity;
+			_playerWeapon.Reload(weaponCapacity);
 		}
 
 		// Set camera horizontal offset for better aiming

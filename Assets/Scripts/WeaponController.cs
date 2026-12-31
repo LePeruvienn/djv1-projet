@@ -12,6 +12,7 @@ public class WeaponController
 
 	// getters
 	public WeaponModel.State Status => _model.Status;
+	public WeaponModel Model => _model;
 
 	public WeaponController(WeaponData data, Transform origin)
 	{
