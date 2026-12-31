@@ -92,8 +92,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02e256251a8a39dab83cd569a0f6f9d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickableWeapon
-  data: {fileID: 11400000, guid: 1c95d7f3b8f958a299ac7c174f11dd5a, type: 2}
+  isOnFloor: 0
   outline: {fileID: 2475140054614306245}
+  data: {fileID: 11400000, guid: 1c95d7f3b8f958a299ac7c174f11dd5a, type: 2}
 --- !u!65 &5472189342957600388
 BoxCollider:
   m_ObjectHideFlags: 0

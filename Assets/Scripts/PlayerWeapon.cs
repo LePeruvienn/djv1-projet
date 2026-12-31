@@ -27,6 +27,8 @@ public class PlayerWeapon : MonoBehaviour
 	public bool HaveWeapon => _weapon != null;
 	public int WeaponCapacity => (HaveWeapon) ? _weapon.Model.Data.Capacity : 0;
 
+	public WeaponData WeaponData => (HaveWeapon) ? _weapon.Model.Data : null;
+
 	private void Awake()
 	{
 		_playerAnimator = GetComponent<CharacterAnimator>();
@@ -142,6 +144,12 @@ public class PlayerWeapon : MonoBehaviour
 	
 	public void Equip(WeaponData data)
 	{
+		if (HaveWeapon)
+		{
+			Debug.LogWarning("Equip a new weapon with dropping the previous one.");
+			DropCurrent();
+		}
+
 		// Create new instance from data
 		_weapon = new WeaponController(data, weaponOrigin);
 

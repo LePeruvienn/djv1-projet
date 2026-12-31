@@ -37,6 +37,8 @@ public class PlayerController : MonoBehaviour
 	public PlayerMovement PlayerMovement => _playerMovement;
 	public PlayerWeapon PlayerWeapon => _playerWeapon;
 
+	public bool HaveWeapon => _playerWeapon.HaveWeapon;
+
 	// getters & setters
 	public bool IsLocked
 	{

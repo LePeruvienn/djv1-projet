@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SMG
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   label: Glock-18
-  prefab: {fileID: 920288874740993920, guid: 5659d8d6881fa4b388bd6c77f4e41236, type: 3}
+  view: {fileID: 920288874740993920, guid: 5659d8d6881fa4b388bd6c77f4e41236, type: 3}
+  pickable: {fileID: 1156615788056061002, guid: e583712f99c90a4f88b685946b625bcc, type: 3}
   damage: 1
   capacity: 50
   accuracy: 0.887

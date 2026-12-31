@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   label: Glock-18
-  prefab: {fileID: 920288874740993920, guid: 85f436e0af9a0cb2dba148667933f016, type: 3}
+  view: {fileID: 920288874740993920, guid: 85f436e0af9a0cb2dba148667933f016, type: 3}
+  pickable: {fileID: 6932690030937244547, guid: ceccf6959b40d40658e08ea50ff3e7ad, type: 3}
   damage: 1
   capacity: 10
   accuracy: 0.887

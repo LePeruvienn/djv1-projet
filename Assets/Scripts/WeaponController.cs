@@ -20,7 +20,7 @@ public class WeaponController
 
 		_model = new WeaponModel(data);
 
-		_obj = Object.Instantiate(data.Prefab.gameObject, Vector3.zero, Quaternion.identity, origin);
+		_obj = Object.Instantiate(data.View.gameObject, Vector3.zero, Quaternion.identity, origin);
 		_obj.transform.localPosition = Vector3.zero;
 		_obj.transform.localRotation = Quaternion.identity;
 
